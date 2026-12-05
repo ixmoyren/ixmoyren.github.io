@@ -5,12 +5,31 @@
         <title>清溪奔快</title>
         <link>https://ixmoyren.github.io/</link>
         <description>这里是我写字和记录的小天地，人生逆旅，偶有无常，行者在途！</description>
-        <lastBuildDate>Sat, 05 Dec 2026 11:42:45 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 05 Dec 2026 16:42:57 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Astro-Theme-Retypeset with Feed for Node.js</generator>
         <language>zh</language>
         <copyright>Copyright © 2026 ixmoyren</copyright>
         <atom:link href="https://ixmoyren.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[当我构建一个 Agent 的时候，在构建什么]]></title>
+            <link>https://ixmoyren.github.io/posts/columns/%E5%BD%93%E6%88%91%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA-agent-%E7%9A%84%E6%97%B6%E5%80%99%E5%9C%A8%E6%9E%84%E5%BB%BA%E4%BB%80%E4%B9%88/</link>
+            <guid isPermaLink="false">https://ixmoyren.github.io/posts/columns/%E5%BD%93%E6%88%91%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA-agent-%E7%9A%84%E6%97%B6%E5%80%99%E5%9C%A8%E6%9E%84%E5%BB%BA%E4%BB%80%E4%B9%88/</guid>
+            <pubDate>Sat, 05 Dec 2026 13:22:48 GMT</pubDate>
+            <description><![CDATA[我所认为的 Agent 应该是一种基础设施；我所认为的 Agent 能随着大模型自我改进时也能自我改进；我所认为的 Agent 应该是大模型自我改进的起点]]></description>
+            <content:encoded><![CDATA[<p>当下，Agent 已经没有什么秘密可言，市面上也有很丰富的成熟的选择。就我个人而言，作为主力工具用过 <code>Claude Code</code>、<code>Codex</code>、<code>DeepSeek Harness</code>、<code>Pi Agent</code>，短暂用过 <code>Kilo</code>，并且都是选择 <code>DeepSeek</code> 系列的大模型。从体感上面来说，我更加喜欢 TUI 形态的 Agent，像 <code>DeepSeek Harness</code> 主打 Web 形态的 Agent 用得不是很习惯。我主要利用 Agent 来完成编程，而且主要是 Rust 相关的项目。对于我来说 <code>Codex</code> 是最为舒服的一个 Agent。在大模型的编程能力越来越强的情况下，Agent 之间的差异也越来越小。可以说，即便是 Web 形态的 <code>DeepSeek Harness</code>，编程的舒适程度也不在话下。</p>
+<p>我使用 Agent 的方式很简单，基本上就是以对话来落实自己的想法，复杂的需求则是先让 Agent 规划一轮后再执行。Skill、Plugin、工作流这些，我基本上没有使用。大模型在编程的能力，尤其是 Rust 工程来说，我觉得不需要设置什么复杂的工作流和记忆工具。理由有两个，第一，Rust 的语言特性（强类型、强约束、显示标注、静态分发等）可以说使得 Rust 代码非常好得诠释了 "代码即文档" ；第二，Rust 开发团队将一系列的工程理念和最佳实践融入到工具链的设计、实现和分发，进而形成了强而有力的共识。</p>
+<p>对于我来说，写 Rust 用任何的 Agent 其实差异不会太大，选择一个自己喜欢的 Agent 来用即可。那为什么要自己从零开始构建一个 Agent 呢？或者说，现在在从零开始构建一个 Agent 有没有意义？我的答案是有的，或者说，我心目中的 Agent 是什么？</p>
+<p><code>Claude Code</code> 倡导的 Skill 和 MCP、<code>Codex</code> 倡导的沙箱设计、Pi Agent<code> 倡导的插件体系，</code>DeepSeek Harness` 倡导的 Agent 自身可重构，这些理念无疑将 Agent 形态不断提升。对于我来说，还缺一个让我心动的理念。那就是 Agent 组件化。Agent 不单单是一个应用，同样的 Agent 可以是其他应用的一部分。Agent 可以以 TUI 或者 GUI 的形式运行在客户端，可以以网关或者 API Hub 的形式运行在服务端。Agent 要成为大模型接入各种应用的前沿，也是大模型自我迭代的起点。</p>
+<p>为了实现 Agent 组件化这个理念，我们需要审视一下现有的 Agent，看看这些 Agent 能不能满足作为一个组件，满足其他的应用的需求。</p>
+<p><code>Cluade Code</code> 和 <code>Codex</code> 太过繁重，核心能力和拓展能力耦合在一起，需要对其架构改造，才能满足裁剪和迭代。<code>Pi Agent</code> 提出插件化，自己只负责核心能力维护，将拓展能力以插件的形式和提供，可轻量可复杂，裁剪方便。<code>DeepSeek Harness</code> 更进一步，连核心能力都是插件，不仅可以裁剪，还能快速迭代，可以轻而易举替换任何一个能力的实现。</p>
+<p>大模型在追求自我迭代，Agent 也应该追求自我迭代。这就引出了一个 Agent 的遐想，Agent 的插件能不能在运行时由模型生成？当一个 Agent 运行在一个有限的环境，当前的工具和插件无法满足当前的任务时，大模型根据环境提示生成一个插件，Agent 加载和运行这个插件，最后完成任务。Agent 应当成为一个可编程的环境，它最终是大模型的手脚，因为知识就在大模型里面。</p>
+<p>一个已有或者说已存在的应用，接入大模型的时候，从一开始可能就是对话框，解析大模型返回的数据，然后是稍微复杂一点的需求，可能要调用已有工具，来为对话提供上下文等等。你会发现，为一个已有或者说已存在的应用接入大模型，就是将这个应用 Agent 化。Agent 已经很成熟了，为什么还重复实现一个 Agent 呢？因为现有的 Agent 并不是以一个基础设施的方向来建设的，现有的 Agent 是一种新的应用，它们难以成为其他应用的一部分。比如说，<code>DeepSeek Harness</code> 和 <code>Pi Agent</code> 很优秀，但是它们用 <code>Typescript</code> 实现的，我没有办法将它们作为一个库用在其他非 <code>Typescript</code> 应用中。这是一种怯弱，这是一种和大模型叙事相悖的行径。因为构建这些应用的开发者熟悉 <code>Typescript</code>，他们不相信大模型可以产出更加合理的代码，从而选择了 <code>Typescript</code>。或者说，不应该如此偏激，换个思路来看，这里就是工程规律在制约大模型。代码变得廉价，但是工程却依旧昂贵！规模永远是工程的敌人！</p>
+<p>我想让 Agent 可以适应各供环境，我也想让 Agent 成为一种基础设施，我更想让 Agent 成为一种可靠的工程。那么需要怎么设计 Agent 呢？首先，Agent 必须运行在一个不受限定的环境中，可能运行在服务器中，可能运行在笔记本中，甚至可能运行在一个已有的进程中。其次，Agent 必须提供一个可控的环境用于运行解决问题的代码，大模型不应该依赖已有的工具和插件来解决问题，甚至于大模型根据要解决的问题创建对应的工具和插件。其三，Agent 必须提供足够的接口，可以在运行时调整其自身的能力，可以恢复默认能力。</p>
+<p>我期望能有一种 FFI 友好的编程语言实现、立足于沙箱和虚拟文件系统的 Agent。由 FFI 友好的编程语言所构建，那么它可以作为方便集成到已有的应用中，而不再受限语言和 VM。立足于沙箱，可以将大模型生成代码限制在可控的环境中运行，从而不影响到宿主本身的稳健。立足于虚拟文件系统，Agent 操作的负载，不应该存放在特定的文件系统中，可以是本地的存储，可以是远程的存储，可以是常规的文件系统，也可以是 Git like 的文件系统。</p>
+]]></content:encoded>
+            <author>ixmoyren</author>
+        </item>
         <item>
             <title><![CDATA[到访一个书店]]></title>
             <link>https://ixmoyren.github.io/posts/poems/%E5%88%B0%E8%AE%BF%E4%B8%80%E4%B8%AA%E4%B9%A6%E5%BA%97/</link>
@@ -1650,36 +1669,6 @@ let mut_ptr = vec.as_mut_prt();
 <p>似乎，节气已经过了冬至</p>
 <p>但是一直都没有下雪</p>
 <p>时不时有温朗晴和的明日</p>
-]]></content:encoded>
-            <author>ixmoyren</author>
-        </item>
-        <item>
-            <title><![CDATA[换乘站台]]></title>
-            <link>https://ixmoyren.github.io/posts/poems/%E6%8D%A2%E4%B9%98%E7%AB%99%E5%8F%B0/</link>
-            <guid isPermaLink="false">https://ixmoyren.github.io/posts/poems/%E6%8D%A2%E4%B9%98%E7%AB%99%E5%8F%B0/</guid>
-            <pubDate>Thu, 09 Nov 2023 13:13:54 GMT</pubDate>
-            <description><![CDATA[冷雨夜，一个人等着红绿灯，一个人等着回家]]></description>
-            <content:encoded><![CDATA[<p>晚秋的夜雨，该说如期而至，归途横亘在黄色的路灯光下</p>
-<p>即便空水氤氲，我几乎是不撑伞，眼镜上的水珠模糊了视线</p>
-<p>外套也都被晕湿了，清冽的冷，细絮般的寒</p>
-<p>马路上就算有车驰骋，终究喧嚣也还是被宁静给吞没</p>
-<p>雨该大一些，才有临近初冬的感触</p>
-<p>地铁上，人倒是不少</p>
-<p>末了，要提醒自己，莫要犯迷糊，错过该下车的站点</p>
-<p>同一条线上往返的两趟列车，在这个换乘站点，不期而遇</p>
-<p>争相赶往另一条地铁线的站台的一群陌路人，在狭窄的楼梯上接踵摩肩</p>
-<p>我必须稍稍快一些，才能不被等待淹没</p>
-<p>明明都互不认识，也没有振臂一呼，却步伐整齐划一，匆忙而匆忙</p>
-<p>我该庆幸自己走得稍微快一些，在抢座位的时候，也许能占得一点点先机</p>
-<p>仿佛风闯过了芭蕉，留下婆娑声声，又掀动光影，斑驳又飘忽</p>
-<p>灰暗的小径上，伸出了手，犹豫着要不要向前跨步</p>
-<p>等待樱桃红满枝头，也该想起采一把红豆，做几个精致糕点</p>
-<p>我忽然想起，要金汤光亮，那得用熟南瓜泥作底</p>
-<p>再者，时不时听一下报站的广播，看一下车窗外闪过的广告牌</p>
-<p>还有没有到最后的终点站</p>
-<p>末了，不会犯迷糊，错过归途的终到站</p>
-<p>一个人倒是很容易睡眼惺忪</p>
-<p>兴许，雨开始小起来了呢</p>
 ]]></content:encoded>
             <author>ixmoyren</author>
         </item>
