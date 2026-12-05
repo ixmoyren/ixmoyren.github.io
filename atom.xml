@@ -1,0 +1,1788 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="/feeds/atom-style.xsl" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://ixmoyren.github.io/</id>
+    <title>清溪奔快</title>
+    <updated>2026-12-05T11:42:43.186Z</updated>
+    <generator>Astro-Theme-Retypeset with Feed for Node.js</generator>
+    <author>
+        <name>ixmoyren</name>
+        <uri>https://ixmoyren.github.io/</uri>
+    </author>
+    <link rel="alternate" href="https://ixmoyren.github.io/"/>
+    <link rel="self" href="https://ixmoyren.github.io/atom.xml"/>
+    <subtitle>这里是我写字和记录的小天地，人生逆旅，偶有无常，行者在途！</subtitle>
+    <rights>Copyright © 2026 ixmoyren</rights>
+    <entry>
+        <title type="html"><![CDATA[到访一个书店]]></title>
+        <id>https://ixmoyren.github.io/posts/poems/%E5%88%B0%E8%AE%BF%E4%B8%80%E4%B8%AA%E4%B9%A6%E5%BA%97/</id>
+        <link href="https://ixmoyren.github.io/posts/poems/%E5%88%B0%E8%AE%BF%E4%B8%80%E4%B8%AA%E4%B9%A6%E5%BA%97/"/>
+        <updated>2026-10-13T17:17:41.416Z</updated>
+        <summary type="html"><![CDATA[想要告诉你，我曾来过]]></summary>
+        <content type="html"><![CDATA[<p>我说，不经意间走进一家书店，一家纪念着我不怎么了解的作家的书店</p>
+<p>我说，也许观望到许多留言，想着写点东西，想要告诉你，我曾来过</p>
+<p>你呀，有没有弯下腰，亲吻那个坚硬冰冷的泥土呀</p>
+<p>仿佛一股若即若离的轻蔑不断涤荡着干燥的鼻腔</p>
+<p>你是不是曾经展开怀抱，徒然蓦然</p>
+<p>茫然，倏忽</p>
+<p>时间也会凝滞么？也会黏稠？也会甜蜜？</p>
+<p>我们会不会品尝苦涩到作呕不止</p>
+<p>和光同尘，是不是使得人们，被重力扎入他处的妄想</p>
+<p>绚烂的光，飞扬的尘</p>
+<p>恍惚乎，七彩作了绥带，缚住来日的风</p>
+<p>轻微地作别，无声地告别</p>
+<p>踟蹰，彷徨</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2026-10-13T17:17:41.416Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[一次有趣的选型]]></title>
+        <id>https://ixmoyren.github.io/posts/columns/%E4%B8%80%E6%AC%A1%E6%9C%89%E8%B6%A3%E7%9A%84%E9%80%89%E5%9E%8B/</id>
+        <link href="https://ixmoyren.github.io/posts/columns/%E4%B8%80%E6%AC%A1%E6%9C%89%E8%B6%A3%E7%9A%84%E9%80%89%E5%9E%8B/"/>
+        <updated>2026-10-03T17:31:10.411Z</updated>
+        <summary type="html"><![CDATA[Rust -> WebAssembly -> Java Bytecode]]></summary>
+        <content type="html"><![CDATA[<p>最近我写了一个 <code>IntelliJ IDEA</code> 插件 <a href="https://github.com/ixmoyren/typilot">typilot</a>，一个 <code>Typst</code> 语言插件。这个插件的核心能力构建在 <code>typst-syntax</code> 和 <code>tinymist</code> 上面。<code>typst-syntax</code> 是 <code>Typst</code> 官方维护的一个 <code>Typst</code>语法解析库，而 <code>tinymist</code> 是 <code>Typst</code> 社区中最为成熟的 <code>LSP Server</code> 实现。</p>
+<p><code>tinymist</code> 作为 <code>LSP Server</code>，很方便接入 <code>IntelliJ IDEA</code>，可以采用 <code>IntelliJ IDEA</code> 官方提供的 <code>LSP Client</code>，也可以使用社区开源的 <code>lsp4ij</code>。难点在于如何在 <code>IntelliJ IDEA</code> 插件中使用 <code>typst-syntax</code>。<code>IntelliJ IDEA</code> 插件使用 <code>Java/Kotlin</code> 来开发，而 <code>typst-syntax</code> 是一个 <code>Rust</code> 库。Rust 对于 FFI 非常好，同时有高效的内存管理机制。自然而然，可以为 <code>typst-syntax</code> 创建一个 Java 绑定，然后在 Java 中使用 <code>typst-syntax</code>。但是，我这次并没有采用这种绑定方案，而是采用一种不是很常见的方案，旨在解决一个跨平台开发中棘手的问题。</p>
+<h3>起因</h3>
+<p>做这个插件的起因，社区中免费的<code>Typst</code> 插件，虽然也是基于 <code>tinymist</code> 构建，但都没有提供 <code>IntelliJ</code> 平台上的<code>语言注入</code>功能。我在 <code>IntelliJ IDEA</code> 上写 <code>Typst</code> 的时候，需要提供示例代码，而 <code>IntelliJ</code> 的语言注入可以为代码块提供代码提示和高亮。<code>IntelliJ IDEA</code> 的语言注入，是基于 <code>PSI Tree</code> 构建的，而 <code>LSP Server</code> 并不能为 <code>IntelliJ</code> 构建 <code>PSI</code>。意味着要实现这个<code>语言注入</code>功能，需要对 <code>typst</code> 文件做词法分析和语法分析，构建 <code>PSI Tree</code>，即要在 <code>IntelliJ</code> 平台上实现 <code>typst</code> 的 tokenizer 和 parser。</p>
+<h3>初期</h3>
+<p>使用 <code>IntelliJ</code> 平台提供的 <code>Grammar-Kit</code> 工具，可以方便地从 bnf 文件中生成对应的 tokenizer 代码。但是 Typst 是一门正在发展的语言，会在不同的版本中提供新的语法。如果我自己维护一个 bnf 文件，那么和官方实现会有不一致的情况。我当时就想能否复用 Typst 官方的 tokenizer 和 parser，获得 AST 后再在 <code>IntelliJ</code> 平台上构建 <code>PSI Tree</code>。幸运的是，Rust 的 FFI 生态很丰富，有很多便捷的工具，当然也有 Java bindings 的 crate。<code>IntelliJ</code> 是内置了 <code>JNA</code> 框架，而 Mozilla 开发的 <code>UniFFI</code> 可以方便生成 Java 的绑定代码（走 <code>JNA</code>）。所以，我在
+<code>typilot</code> 早期开发时，将 tokenizer 和 parser 构建在 <code>JNA</code> 和 <code>UniFFI</code>上。将 <code>typst-syntax</code> 加上一些辅助方法后编译成动态二进制库，<code>IntelliJ</code> 侧则通过 <code>JNA</code> 加载这个动态二进制库，<code>UniFFI</code> 负责生成胶水代码。这一套组合运行得不错，以此为 <code>typilot</code> 构建了好几个版本。</p>
+<h3>困境</h3>
+<p>但是有一个<code>JNA + UniFFI</code> 这套方案有一个迟迟无法解决的问题，那就是在 Linux 平台上为 MacOS 平台交叉编译。<code>IntelliJ</code> 本身是跨平台的，如果使用 <code>JNA</code>，那需要将 <code>typst-syntax</code> 编译成好几个平台的动态二进制库。虽然 Rust 本身支持多平台构建，如 <code>Linux</code>/<code>Windows</code>/<code>MacOS</code> 等，但并不意味着交叉编译很方便。尤其是 <code>MacOS</code> 平台，几乎不可能从其他平台能编译出 <code>MacOS</code> 平台的二进制代码。而我又没有 Mac 设备，我如何提供 <code>MacOS</code> 平台的动态二进制库呢？</p>
+<h3>解决</h3>
+<p>我关注过 <code>WebAssembly</code> 在 <code>Java</code> 上的发展，有一个独特的项目 <a href="https://github.com/dylibso/chicory">chicory</a>/<a href="https://github.com/bytecodealliance/endive">endive</a>。这个项目不是在 JVM 上实现一个 <code>WebAssembly</code> 的运行时，而是造了一个编译器，将 <code>WebAssembly</code> 的指令翻译成 <code>JVM</code> 的字节指令。他们提供 JIT 和 AOT，支持运行时将 <code>wasm</code> 指令转换成 <code>JVM</code> 指令，也支持将 <code>wasm</code> 静态编译成 <code>JVM</code> 的 <code>Bytecode</code>。这个 <code>endive</code> 正好解决了我无法从 Linux 平台为 MacOS 平台编译动态二进制库的问题。</p>
+<p>我将 <code>typst-syntax</code> 的 wrapper 编译成 <code>wasm</code>，然后在使用 <code>endive</code> 将 <code>wasm</code> 静态编译成 <code>JVM</code> 的 <code>Bytecode</code>。配合 endive 提供的构建工具，在 IntelliJ 中调用 <code>typst-syntax</code> 的能力时，就是调用一个 .class。这样就可以避免繁重的交叉编译，又可以实现 IntelliJ 的跨平台支持。虽然会有一些性能损失，但是换来非常好的工程体验。</p>
+<p><code>WebAssembly</code> 十分有潜力作为通用 IR 和通用 ABI，虽不即原生指令的性能，但是却可以提供多平台的一致体验。期待 <code>WebAssembly</code> 进一步发展。</p>
+<h3>体验</h3>
+<p>工程是一种取舍的艺术！以需求为标杆，出现问题后解决，衡量收益和支出，不限制于经验，才算是工程师本应该的超脱。</p>
+<blockquote>
+<p>[!NOTE]
+有一个更为疯狂的项目 <a href="https://github.com/IntegralPilot/rustc_codegen_jvm">rustc_codegen_jvm</a>，直接将 Rust 代码编译成 JVM Bytecode。但是这个项目并没有 endive 成熟，而且 <code>rustc_codegen_jvm</code> 的作者出于个人兴趣维护这个项目，并不清楚该项目能够持续多久</p>
+</blockquote>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2026-09-20T09:10:10.411Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[流连而后拾下]]></title>
+        <id>https://ixmoyren.github.io/posts/essays/%E6%B5%81%E8%BF%9E%E8%80%8C%E5%90%8E%E6%8B%BE%E4%B8%8B/</id>
+        <link href="https://ixmoyren.github.io/posts/essays/%E6%B5%81%E8%BF%9E%E8%80%8C%E5%90%8E%E6%8B%BE%E4%B8%8B/"/>
+        <updated>2026-01-19T13:29:44.082Z</updated>
+        <summary type="html"><![CDATA[当原来不再是原来，手中拾起的流光溢彩，于指缝中流淌泻下]]></summary>
+        <content type="html"><![CDATA[<p>有人和我说起，我说话的声音中没有一丝波动。</p>
+<p>原来只是我自以为掩饰得很好。</p>
+<p>原来也只是我的一些错觉，该警醒一些，不那么乐观。</p>
+<p>这几日为许多杂事奔忙，本以为可以淡忘一些现实的苦楚，但忙完后休憩，心里却愈发苦闷。</p>
+<p>翻看旧日的照片，时光已然不再，徒然彳亍。</p>
+<p>如此艰难，不妨再去挑战一些更难的事情，所谓率性而为，也许是无可奈何下的自我安慰，也似乎是被这个世界一再拒绝之后，徒留一些无所言谓的戏谑。</p>
+<p>我抬头眺望这灰暗的天空，茫然叹息，而后嗤笑自我。</p>
+<p>本以为已经稍整行囊，再启程该有些风和日丽，只是妄想，徒生欢喜。</p>
+<p>心境被这白日消磨，看不到变化，岑寂而忽然喧嚣</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2026-01-19T13:29:44.082Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[使用 Rust 重写 Pinyin2Hanzi 库]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/%E4%BD%BF%E7%94%A8-rust-%E9%87%8D%E5%86%99-pinyin2hanzi-%E5%BA%93/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/%E4%BD%BF%E7%94%A8-rust-%E9%87%8D%E5%86%99-pinyin2hanzi-%E5%BA%93/"/>
+        <updated>2026-01-04T09:18:55.458Z</updated>
+        <summary type="html"><![CDATA[重写 Pinyin2Hanzi 库中的一些体验]]></summary>
+        <content type="html"><![CDATA[<p>我有一个 Rust 项目遇到需要将拼音转换成汉字。搜索了一下 Github，实现这个需求的库（不限定实现语言）并不多，其主要思路都是借助 HMM 模型和 Viterbi 算法进行转换。经过一番查找和比对，发现 <a href="https://github.com/letiantian/Pinyin2Hanzi">Pinyin2Hanzi</a> 这个库功能比较完善，代码质量也不错。它不仅提供 HMM 模型转换，而且提供 DAG 模型转换，同时这个库也提供了模型的训练代码。但这个库使用 Python 实现的。</p>
+<p>而我的需求是要求原生 Rust 实现，不借助 PyO3 调用 Python 代码。因此需要将这个 Python 库翻译重写成 Rust 代码。而我之前并没有深入了解 HMM 和 DAG，这次重写的的时间又很紧张。</p>
+<p>所以，我通过下面的一些手段和方法快速完成这次重写，成果就是 <a href="https://github.com/ixmoyren/pinyinchch">pinyinchch</a>。</p>
+<blockquote>
+<p>需要提醒，我只是使用 Rust 重写 Pinyin2Hanzi 的推理代码，没有重写模型训练代码</p>
+</blockquote>
+<p>::github{repo="ixmoyren/pinyinchch"}</p>
+<h2>核心代码转换</h2>
+<p>我使用 <code>Qoder</code> 提供的免费额度，使用 <code>Qoder</code> 的 IDE 将 Pinyin2Hanzi 直接翻译成 Rust 代码。期间，我并没有设置提示词，也没有使用特殊的指令。仅仅在 <code>Qoder</code> 的对话面板中添加要重写的文件夹后，直接输入“用 Rust 代码重写”。期间 <code>Qoder</code> 会要求我确认一些命令，重写过程基本上花费了半个小时。并且 <code>Qoder</code> 还生成了一些示例代码和 README 文档。</p>
+<p>整个过程体验还是很舒服的，不需要我做太多操作。生成的代码，都能顺利运行。我没有向 <code>Qoder</code> 提供更多的提示词，由 Python 到 Rust 中基本上是一对一翻译。得益于 Pinyin2Hanzi 这个库良好的代码风格，可以说为 <code>Qoder</code> 的翻译事半功倍。</p>
+<h2>Rust 代码重构</h2>
+<p>虽然说 <code>Qoder</code> 生成的 Rust 代码能正常运行，但是还需要将生成的代码，按照 Rust 的一些代码规范进行小范围重构。并且将代码合理拆分成不同的模块，方便后续迭代。主要面临以下两个问题，如何分发 HMM 和 DAG 模型，以及如何对字符串进行拼音分词。</p>
+<h3>分发 HMM 和 DAG 模型</h3>
+<p>我希望使用 <code>pinyinchch</code> 的项目引入 crate 依赖后，可以直接使用 HMM 模型或者 DAG 模型，而不需要额外下载和配置模型。而 <code>crates.io</code> 有一个要求，上传的 crate 大小不能超过 10M。<code>Pinyin2Hanzi</code> 提供的 HMM 模型和 DAG 模型都是大小都超过了 10M 的 JSON 文件。如果两种模型文件都内置在 <code>pinyinchch</code> 中，使得<code>pinyinchch</code> 二进制大小超过 10M，无法上传 <code>crates.io</code>。所以，我将的 HMM 模型和 DAG 模型放在单独的 crate 中。</p>
+<p>将模型嵌入代码前，需要对模型文件做一些额外的处理。模型都是静态资源，如果直接使用 <code>include_str</code> 嵌入 JSON，并没有减小二进制的大小。借助 <code>serde_json</code> 反序列化成对象，也会浪费很多内存和计算资源。换一种方式，将 JSON 转换成二进制文件，使用 <code>include_bytes</code> 嵌入，再借助零拷贝反序列技术，将模型文件转换成对应的内存对象。这种方式可以减小二进制的大小，并且反序列化性能好</p>
+<p>在 Rust 中性能比较优秀且还在积极维护的零拷贝反序列化框架，我选择 <a href="https://github.com/rkyv/rkyv">rykv</a> 这个库。我将 <code>JSON</code> 转换成 <code>rykv</code> 这一操作操作，放在 xtask 脚本中。使用 <code>serde_json</code> 将 JSON 全部反序列化成 Rust 对象后，再使用 <code>rykv</code> 进行序列化并写入到文件中。实现这个转换的代码，只需要在模型对象中添加相关的注解，就可以生成对应的序列化和反序列化的代码。</p>
+<p>为了方便在 <code>pinyinchch</code> 中共享这些类型，我单独创建了一个 <code>pinyinchch-type</code>。除了在 xtask 中需要使用 <code>serde</code> 生成代码歪，<code>pinyinchch</code> 中主要使用 rkyv 进行反序列化。这里为了减轻代码编译的压力，在 pinyinchch-type 中开启 feature，需要哪一种序列化和反序列化的代码，则使用对应的 feature。</p>
+<p>pinyinchch 使用 <code>snafu</code> 进行错误处理。下面提供一些主要流程的代码</p>
+<p><strong>类型定义</strong></p>
+<p>完整代码见 <a href="https://github.com/ixmoyren/pinyinchch/blob/main/pinyinchch-type/hmm.rs#L24">pinyinchch-type/hmm.rs</a></p>
+<pre><code>#[derive(Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+#[cfg_attr(
+  feature = "rkyv",
+  derive(rkyv::Archive, rkyv::Deserialize, rkyv::Serialize)
+)]
+pub struct HmmData {
+  pub data: HashMap&lt;String, f64&gt;,
+  pub default: f64,
+}
+</code></pre>
+<p><strong>反序列化和序列化</strong></p>
+<p>完整代码见 <a href="https://github.com/ixmoyren/pinyinchch/blob/main/xtask/task.rs#L109">xtask/task.rs</a></p>
+<pre><code>let hmm_start = serde_json::from_reader::&lt;_, HmmData&gt;(reader).with_whatever_context( | _ | "Couldn't read hmm_start.json") ?;
+let bytes = rkyv::to_bytes::&lt;rkyv::rancor::Error&gt;( &amp; hmm_start).with_whatever_context( | _ | "The hmm_start couldn't serialize to rkyv") ?;
+</code></pre>
+<p><strong>将序列化后的二进制数据写入文件中</strong></p>
+<p>完整代码见 <a href="https://github.com/ixmoyren/pinyinchch/blob/main/xtask/task.rs#L36">xtask/task.rs</a></p>
+<pre><code>let mut buf = Vec::new();
+buf.write_all( &amp; bytes).with_whatever_context( | _ | "Couldn't write to buf") ?;
+// 写入文件
+let file = File::create(bin_data_root_path.join( &amp; new_file_name)).with_whatever_context( | _ | format!("Couldn't create {new_file_name}")) ?;
+let mut writer = BufWriter::new(file);
+writer.write_all( &amp; buf).with_whatever_context( | _ | format!("Couldn't write to {new_file_name}")) ?;
+writer.flush().with_whatever_context( | _ | "Couldn't flush {new_file_name}") ?;
+</code></pre>
+<p><strong>嵌入和反序列化</strong></p>
+<p>完整代码见 <a href="https://github.com/ixmoyren/pinyinchch/blob/main/pinyinchch-type/lib.rs#L4C1-L19C2">pinyinchch-type/lib.rs</a></p>
+<pre><code>#[macro_export]
+macro_rules! embed_data {
+    ($name:ident,$t:ty,$byte:ident,$path:literal) =&gt; {
+        pub const $byte: &amp;'static [u8] = include_bytes!($path);
+        pub static $name: ::std::sync::LazyLock&lt;$t&gt; = ::std::sync::LazyLock::new(|| {
+            let mut aligned = rkyv::util::AlignedVec::&lt;16&gt;::new();
+            aligned.extend_from_slice($byte);
+            rkyv::from_bytes::&lt;$t, rkyv::rancor::Error&gt;(&amp;aligned).expect(concat!(
+                "Failed to crate ",
+                stringify!($name),
+                "stringify!($name)",
+                $path
+            ))
+        });
+    };
+}
+</code></pre>
+<h3>拼音字符串分词</h3>
+<p><code>Pinyin2Hanzi</code> 并不支持分词，它只将输入的拼音序列转换成汉字。故转换成汉字前，需要对字符串进行拼音分词。</p>
+<p><code>pinyinchch</code> 提供两种分词方式，一种是字典分词 <a href="https://github.com/ixmoyren/pinyinchch/blob/main/src/pinyin/mod.rs#L115C8-L115C20">pinyin_split</a> ，要求输入的字符串都是由合法拼音拼接成的。一种是前缀字典树分词 <a href="https://github.com/ixmoyren/pinyinchch/blob/main/src/pinyin/mod.rs#L104">pinyin_split_by_trie_tokenizer</a>，将这个字符串尽可能获取拼音。</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2026-01-04T09:18:55.458Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[从 Rust 的 FFI 特性延伸开来]]></title>
+        <id>https://ixmoyren.github.io/posts/columns/%E4%BB%8E-rust-%E7%9A%84-ffi-%E7%89%B9%E6%80%A7%E5%BB%B6%E4%BC%B8%E5%BC%80%E6%9D%A5/</id>
+        <link href="https://ixmoyren.github.io/posts/columns/%E4%BB%8E-rust-%E7%9A%84-ffi-%E7%89%B9%E6%80%A7%E5%BB%B6%E4%BC%B8%E5%BC%80%E6%9D%A5/"/>
+        <updated>2026-09-20T16:25:36.766Z</updated>
+        <summary type="html"><![CDATA[FFI 不是一门编程语言的杀手锏，然而一个好用的易用的 `FFI` 可以让其在一些场景特别出彩，比如减少成本方面]]></summary>
+        <content type="html"><![CDATA[<p>我曾聊过我关注 <code>Rust</code> 的契机，就是因为 <code>Java</code> 的 <code>JNI</code> 不好用，没能很好地解决当时遇到的业务需求。因而，我想掌握一个 <code>FFI</code> 设计优秀的语言，以弥补 Java 的不足。<code>Rust</code> 的 <code>FFI</code> 能力可以说，不亚于 <code>C/C++</code> 的。一般来说，<code>FFI</code> 主要让宿主语言能够利用其他语言的生态，比方说各大语言提供的 TLS 支持，都是依赖 <code>C</code> 语言写的 <code>openssl</code>。很少说，这门语言通过 <code>FFI</code> 让其他语言可以便利使用该语言的生态。大数据流行的时候，其基建大致上都是用 Java 构建，其他语言与之交互的最好方式就是远程调用。能够兼顾 <code>FFI</code> 这两方面特性的编程语言，我知道的仅仅是
+<code>C/C++/Rust</code> 这三门而已。</p>
+<p><code>C/C++</code> 中令人惋惜的是，没有统一的工具链，没有包管理工具，一个上了规模的项目单构建都很复杂。虽然很多人调侃 <code>maven/npm/cargo</code> 这些包管理工具，让工程师变成了“调包侠”。但我认为，这些包管理工具却是编程语言工程化的体现。不提倡重复造轮子，也意味着，要让使用者方便复用轮子。这些工具中，不得不说 <code>cargo</code> 和 <code>FFI</code> 的相性很高，有一种相辅相成的感觉。<code>Rust</code> 的 <code>FFI</code> 能相当易用，可以说很大功劳要给到 <code>cargo</code>。一个好用的易用的 <code>FFI</code>，可以让这门语言成为其他语言的 <strong>基础设施</strong>。</p>
+<p>例如，随着 <code>Rust</code> 中的 <code>PyO3</code> 的成熟，Python 中很多项目的核心模块，开始使用 <code>Rust</code> 重写和提效，使用 <code>PyO3</code> 供 Python 调用，并且保证原有接口的兼容性。可以通过 <code>Pydantic</code> 开发者一个<a href="https://filtra.io/rust/interviews/pydantic-dec-25">采访</a>，来了解这个 Python 生态中十分流行的运行时检查库，怎么使用 <code>Rust</code> 和 <code>PyO3</code> 提升性能，并以此构建新的产品和服务。</p>
+<p>当然，不单单是 <code>Python</code>，前端也可以利用 <code>Rust</code> 和 <code>wasm-bindgen</code> 为前端构建高性能的 <code>wasm</code> 模块。我曾听说，<code>Amazon Prime Video</code> 就是使用 <code>Rust</code> 和 <code>wasm-bindgen</code> 构建的前端应用。<code>Nodejs</code> 构建 TUI 在快速便捷和生态丰富上可以说难有对手，但是其运行效率难以保证。现在一种常见的实践，TUI 继续使用 <code>Nodejs</code> 来构建，但是核心使用 <code>Rust</code> 构建，这两者通过 <code>napi</code> 来交互，保证开发效率和运行效率。还有 <code>Mozilla</code> 主导的多平台 FFI 库 <code>uniffi</code> 也趋于成熟，让多端共享 <code>Rust</code> 编写的核心库，保证多平台的业务一致。</p>
+<p>阐述以上这些 <code>Rust</code> 的 <code>FFI</code> 采用情况，让我坚定 <code>FFI</code> 应该你在做项目选型时，采纳语言时应该重点考虑的因素。</p>
+<p>我近期在维护一个用于在边缘设备上快速启动大模型的工具，这个工具除了方便我自己使用外，更多的是了解大模型推理的细节，一些设计基本上是参照 <code>ollama</code> 的。我在思考，用 <code>Rust</code> 完成一个劣化版本的 <code>ollama</code>，有什么意义呢？或者说在边缘设备上运行大模型，有没有意义？</p>
+<p>我觉得，渴望在自己设备上跑大模型的人，一定是想借助大模型给自己的工作效率提质，而不单单是提效。那么他们需要的不是一个通用的大模型，而是一个“小”的大模型，一个针对特定任务微调的大模型。“小”的大模型，就意味着更容易出现幻觉。我想，如果让大模型能够了解更多的信息，不单是提示词，而是提供更加丰富的输入，是不是可以减缓幻觉的出现？是不是可以提升大模型的效能？ 还有一个方面，我觉得大模型最终会走向多模态，那些图像、视频、音频，也会成为大模型的养料，最终让大模型更加强大。</p>
+<p>这就意味着，数据预处理和后处理，变得更加重要。如果我们能在客户端上对数据做预处理，让服务端的大模型专注于推理，生成的数据也可以通过网络交由客户端进行后处理，这样是不是可以降低大模型的成本。</p>
+<p>想到这里，那么我的工具就可以和 <code>ollama</code> 有一些差异。借助 <code>Rust</code> 和它的 <code>FFI</code> 生态，我可以很方便处理图像、视频和音频，将这些数据做好清洗，方便大模型处理。</p>
+<p>现在很多应用的架构是轻客户端重服务端，以至于服务端的成本非常高昂。在大模型流行的今天，这个情况愈演愈烈。轻客户端重服务端，很大一部分原因在于跨平台需要。如果我们能为客户端提供一个方便的跨平台的 SDK，那么是不是可以让客户端承接更多的职责。不同平台的开发语言是不一样，要给客户端提供这样的一个 SDK，是不是用不同平台的语言写好几个子 SDK 呢？如果使用 Rust，我觉得可以将 SDK 分成两部分，一个 core，一个 wrapper。我们可以用 Rust 写 SDK 的 core，并借助 Rust 的 FFI 生态为不同的语言提供 wrapper。目前 Rust 的 FFI 生态，有为 Python 提供的
+<code>PyO3</code>，有为
+Javascript 提供的 <code>wasm-bindgen</code>，有为 Java 提供的 <code>jni</code>，有为 Objective-C 提供的 <code>objc2</code>，有为 nodejs 提供的 <code>napi</code>，有为 flutter 提供的 <code>flutter_rust_bridge</code>。也有 Mozilla 开发的 <code>UniFFI</code>，一个生成多种语言绑定的工具。</p>
+<p>不知道，这样介绍后，是不是 <code>Rust</code> 和其 <code>FFI</code> 生态，能成为你项目的选择呢！</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-12-19T12:18:36.766Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[使用 Axum 和 Tonic 构建一个同时响应 REST 和 GRPC 请求的服务器]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/%E4%BD%BF%E7%94%A8-axum-%E5%92%8C-tonic-%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%90%8C%E6%97%B6%E5%93%8D%E5%BA%94-rest-%E5%92%8C-grpc-%E8%AF%B7%E6%B1%82%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/%E4%BD%BF%E7%94%A8-axum-%E5%92%8C-tonic-%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%90%8C%E6%97%B6%E5%93%8D%E5%BA%94-rest-%E5%92%8C-grpc-%E8%AF%B7%E6%B1%82%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8/"/>
+        <updated>2025-12-26T11:18:36.766Z</updated>
+        <summary type="html"><![CDATA[服务器只开启一个进程，监听一个端口，就能同时响应 REST 和 GRPC 请求]]></summary>
+        <content type="html"><![CDATA[<p>在一些场景，我们希望能够复用服务接口，并且接入层可以响应 REST 和 GRPC 请求。通常做法是借助 API 网关，将请求转发到 REST 服务器和 GRPC 服务器。这种架构，需要我们实现两种服务器，并且依赖于 API 网关。那么，在 Rust 中，我们能不能实现一个服务器，监听一个端口，就能同时响应 REST 和 GRPC 请求呢？借助 <code>Axum</code> 和 <code>Tonic</code>，我们可以很方便实现这种需求。</p>
+<p>GRPC 本身就是构建在 <code>HTTP2</code> 之上的远程调用框架。本质上，我们只要在 HTTP 服务器上区分正常 REST 流量和 GRPC 流量，然后将这些流量转发到不同的模块中，这样就实现的两种请求的响应。</p>
+<p>至于，为什么要 GRPC 和 REST 共存呢？GRPC 请求有类型检查，后端模块使用 GRPC 交互的时候，可以省去很多反序列化和类型校验的工作。而 REST 本身非常简单，很适合和外部模块进行交互。</p>
+<p>详细的操作，可以参考我完成的这个实验<a href="%E5%8F%AF%E4%BB%A5%E8%AF%B4%E8%AF%A5%E7%AC%94%E8%AE%B0%E5%B0%B1%E6%98%AF%E4%B8%BA%E7%BB%99%E8%BF%99%E4%B8%AA%E5%AE%9E%E9%AA%8C%E8%A1%A5%E5%85%85%E4%B8%80%E4%BA%9B%E6%96%87%E5%AD%97%E6%9D%90%E6%96%99">^1</a>。这是一个 Todo 应用，可以完成添加任务、完成任务、查看全部任务等功能，其完整代码放在 Github 中。</p>
+<p>::github{repo="ixmoyren/axum-tonic-demo"}</p>
+<blockquote>
+<p>从 Spring 发布 <a href="https://docs.spring.io/spring-grpc/reference/index.html">Spring gRPC</a> 1.0 来看，Spring 也是复用了很多 <code>Spring MVC</code> 的基础设置。方便使用 <code>Spring MVC</code> 的开发者体验 <code>Spring gRPC</code>，同时也方便在原有的 MVC 应用上提供 gRPC 接口，并允许 gRPC 接口复用 MVC 的 Service。</p>
+<p>其实 REST 和 GRPC 共存，是一个不怎么关注但有急需的开发要求。REST 和 GRPC 不应该对立起来的</p>
+</blockquote>
+<h2>背景</h2>
+<p>在 Rust 生态中，<code>Axum</code> 是很流行的 <code>HTTP</code> 服务器框架，构建在 <code>Tokio</code> <code>Tower</code> <code>Hyper</code> 这三者之上。而 <code>Tonic</code> 是 Rust 中一个原生的 <code>GRPC</code> 客户端和服务端的实现。而 <code>Tonic</code> 中关键的路由模块[^2]，则是在 <code>Axum</code> 上实现的。同时，<code>Tonic</code> 复用了 <code>Tokio</code> <code>Tower</code> <code>Hyper</code> 生态中的大量工具。</p>
+<p>得益于 <code>Tower</code> 的开放和精巧抽象，我们可以很方便对请求做一些额外的处理。对于 <code>Hyper</code> 中同时响应 REST 和 GRPC 的关键就在于 <code>Tower</code>。<code>Tower</code> 中的 <code>Steer</code> 就是帮助我们管理 <code>Service</code> 路由的模块。借助 <code>Steer</code> 我们可以将请求分发给不同的 <code>Service</code>。这个时候，我们可以将 <code>Axum</code> 和 <code>Tonic</code> 当成 <code>Tower</code> 下不同的 <code>Service</code>。<code>Steer</code> 更多详细的用法，可以查阅其<a href="https://docs.rs/tower/latest/tower/steer/index.html">文档</a></p>
+<p>在 <code>server</code> 代码中区分一下流量，将 REST 请求转发给由 <code>Axum</code> 服务，将 GRPC 请求转发给由 <code>Tonic</code> 服务。GRPC 要求 HTTP 的 <code>content-type</code> 必须是 <code>application/grpc</code>。那么我们要求，只要声明 <code>application/grpc</code> 的 HTTP 请求，都算 GRPC 请求，由 <code>Tonic</code> 进行处理。其余的 HTTP 请求交由 <code>Axum</code> 处理。</p>
+<h2>关键代码</h2>
+<p>在 <code>Steer</code> 中读取 HTTP 的 header 中的 content_type，根据 content_type 的值决定采用的服务。</p>
+<pre><code>#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+  //...
+
+  let service = Steer::new([rest, grpc], |req: &amp;hyper::Request&lt;_&gt;, _services: &amp;[_]| {
+    req.headers()
+      .get(hyper::header::CONTENT_TYPE)
+      .and_then(|content_type| {
+        content_type
+          .as_bytes()
+          .starts_with(b"application/grpc")
+          .then_some(1)
+      })
+      .unwrap_or(0)
+  });
+
+  let listener = TcpListener::bind("127.0.0.1:3000").await?;
+  axum::serve(listener, Shared::new(service)).await?;
+
+  //...
+}
+</code></pre>
+<h2>感触</h2>
+<p>这个需求的实现，其实核心代码并不复杂，只需要依赖 <code>Tower</code> 的 <code>Steer</code>。</p>
+<p>震撼人心的是，组合和封装的力量，还有生态间协作共赢的理念。</p>
+<p><code>Tower</code> 对请求-响应这个基本模式进行了抽象和封装，并以此构建了很多基础工具。 Axum 和 Tonic 在处理 HTTP 请求和响应的时候，没有选择重新“造轮子”，而是直接利用 <code>Tower</code> 的生态，复用 <code>Tower</code> 提供的抽象和工具[^3]。利用组合，我们可以不断丰富应用的功能，而不至于代码耦合严重，也可以轻易剔除我们不需要的功能。</p>
+<p>可以说，使用 <code>Axum</code> 和 <code>Tonic</code>，是一项特别的旅途。</p>
+<p>[^2]: 原本 Tonic 采用的是其他的路由设置，详细情况可以看这个 <a href="https://github.com/hyperium/tonic/pull/830">PR</a>。后面 Tonic 也不断在复用 Axum 的设施，如 <a href="https://github.com/hyperium/tonic/pull/2245">PR</a>
+[^3]: Axum 后面还反哺了 <code>Tower</code> 生态，提供的 <code>tower-http</code> 这个库。同时 Axum 和 Tonic 的成功，也验证了 Tower 抽象的可行性</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-12-16T03:17:47.218Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[使用 Axum 构建一个静态文件 Web 服务器]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/%E4%BD%BF%E7%94%A8-axum-%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6-web-%E6%9C%8D%E5%8A%A1%E5%99%A8/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/%E4%BD%BF%E7%94%A8-axum-%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA%E9%9D%99%E6%80%81%E6%96%87%E4%BB%B6-web-%E6%9C%8D%E5%8A%A1%E5%99%A8/"/>
+        <updated>2025-12-09T12:57:56.470Z</updated>
+        <summary type="html"><![CDATA[Rust 中提供了将静态资源嵌入到可执行文件的方式，这为软件的分发带来很大便利。这里使用 Axum 来给静态资源构建一个内置服务器的可执行文件]]></summary>
+        <content type="html"><![CDATA[<p>对于采用 B/S 架构的应用，怎么分发都是一个需要认真对待的问题。如果提供的应用只是纯静态资源，没有内置 Web 服务器，那就需要使用者为这些静态资源配置一个服务器。也就要求使用者，要懂得一些 Web 服务器的配置知识。有没有办法，只提供一个简单的二进制可执行文件，就能实现静态资源分发，也无须用户做任何配置。</p>
+<p>在 <code>Rust</code> 中，官方提供了两个很有用的宏，用来将静态资源嵌入到可执行文件的数据区。这两个宏分别是 <code>include_str!</code> 和 <code>include_bytes!</code>。另外 <code>Rust</code> 生态中，有很一些很好的 Web 服务器框架。利用这些工具，我们可以很方便地构建出，一个简单的可执行文件，里面包含了静态资源和内置的 Web 服务器。用户只需要执行这个文件，即可运行一个 Web 服务器，并且能分发服务器上的静态资源。</p>
+<p><code>include_str!</code> 和 <code>include_bytes!</code> 宏都只是做静态资源嵌入，并没有提供额外的功能。对于我们来说，需要分发的静态资源，不单单是一个文件，而大多数时候是多个文件。为此，嵌入这些静态资源的同时，还要提供访问这些静态资源的方法，也能获取到这些静态资源的元信息。在这里，推荐使用 <a href="https://github.com/riberk/embed_it">embed_it</a>。这个库很方便得实现了嵌入一个文件夹的功能，并且借助 Rust 的宏，生成了很多很实用的辅助代码。</p>
+<p>我完成了一个<a href="https://github.com/ixmoyren/art-design-pro/tree/main/server">示例项目</a>，在一个可执行文件中内嵌了 Web 服务器和静态资源。这个示例项目 Fork 了一个前端项目。使用前端的 <code>pnpm</code> 命令，可以构建出一个 <code>dist</code> 目录，里面是整个前端应用的静态资源文件。我在这个项目中创建了一个名为 <code>server</code> 的 <code>Rust</code> 模块。通过执行 <code>cargo build -r</code> 命令，可以构建出对应的可执行文件。</p>
+<p>::github{repo="ixmoyren/art-design-pro"}</p>
+<h2>开发中的一些经验</h2>
+<ol>
+<li>静态文件服务器，需要关注 HTTP 请求头中<code>content-type</code>、<code>accept-encoding</code>、<code>content-encoding</code>、 <code>etag</code>、<code>if_none_match</code> 这几项。<br />
+正常情况下，浏览器第一次请求静态资源，一般来说会提供 <code>accept-encoding</code>。服务器需要根据 <code>accept-encoding</code> 来选择一个最适配的压缩算法，对请求的资源进行压缩，并在响应头中正确配置 <code>content-encoding</code>。也可以将 <code>accept-encoding</code> 设置成服务器自己提供的压缩算法。服务器还需要在响应头提供 <code>etag</code> 和 <code>content-type</code>。<br />
+浏览器正常来说第二次访问的时候，会将 <code>etag</code> 的值写入到 <code>if_none_match</code> 中，服务器需要提取 <code>if_none_match</code> 的值并且和服务器上资源的 <code>etag</code> 进行比对。一样的话，服务器就给浏览器响应 304</li>
+<li><code>embed_it</code> 生成代码的时候，允许我们提供新的字段。为此，我们在和静态资源配套的代码中，提供一个 etag 方法。我们使用 <code>Blake3</code> 为静态资源生成一个摘要，并将这个摘要保存在 etag 方法中。</li>
+<li><code>embed_it</code> 支持压缩，这里的压缩不是将嵌入的静态资源进行压缩，而是对静态资源生成一个压缩之后的数据，并且压缩之后的数据，也会嵌入到可执行文件的数据区。这个功能会导致生成的可执行文件的大小变大。但是好处是，无须运行时压缩资源，是一种典型的空间换时间。</li>
+<li><code>embed_it</code> 会导致编译时间变长，在 <code>Rust</code> 开发中，编译时间长是一个痛点。<code>Rust</code> 的 IDE 工具，也是依赖编译的，并不是说，只有获取最终可执行产物的时候才执行编译。而且 <code>embed_id</code> 将大量的数据嵌入，会导致 IDE 无法工作。为此，我们需要针对 <code>embed_it</code> 做一些处理。<code>Rust</code> 的编译单元是 <code>crate</code>，一个如果没有变动的 <code>crate</code> 是不会触发 <code>Rust</code> 编译器重复编译的。为此，我们将需要 <code>embed_it</code> 放在一个单独的 <code>crate</code> 中，这样就避免多次编译这些静态资源了。</li>
+<li>Axum 提供的 <code>TypedHeader</code> 提取器依赖 <code>headers</code> 这个库。然而 <code>headers</code> 这个库为了减轻维护成本，很多请求头和响应头的类型，没有处理。而且因为作者精力的问题，已经提供的 Header 有一些常见的 Issues 也没有及时处理。为此，使用 <code>TypedHeader</code> 提取器的话，最好自己重写 header 类型。重写 header 类型，只需要实现 <code>headers-core</code> 的 <code>Header</code> trait 即可</li>
+<li>可以使用 <code>clap</code> 来处理命令行参数，方便调整服务器的一些配置。</li>
+<li><code>Cargo</code> 需要开启 <code>trim-paths = true</code> 功能，避免嵌入的静态资源中携带路径上带上主机信息。</li>
+<li><code>embed_it</code> 中是通过注解来生成代码，注解中的值，必须是编译期确认，而且宏展开可以说是编译的第一步。对于 <code>embed_it</code> 中需要提供的 path，有时候很灵活，需要编码获取，而没有办法提供一个固定值。一种解决方案是借助编译脚本将值写入到环境变量中，path 设置成为环境变量的值
+<code>build.rs</code> 编译脚本如下<pre><code>use std::{env, path::Path};
+
+fn main() {
+    let manifest_dir = env::var("CARGO_MANIFEST_DIR").unwrap();
+    let manifest_dir = Path::new(&amp;manifest_dir).parent().unwrap();
+    let dist = manifest_dir.parent().unwrap().join("dist");
+    // 监听文件夹，当 dist 变化，就重新编译
+    println!("cargo:rerun-if-env-changed={}", dist.display());
+    // 将文件路径写入到环境变量中
+    println!("cargo:rustc-env=DIST_DIR={}", dist.display());
+}
+</code></pre>
+对于 <code>embed_it</code> 设置如下<pre><code>use embed_it::{Blake3_256Hash, Embed};
+
+#[derive(Embed)]
+#[embed(
+    path = "${DIST_DIR}",
+    dir(
+           derive(Blake3),
+           field(factory = ETagHeaderValue, name = etag, trait_name = DirEtagField, global)
+    ),
+    file(
+           derive(Blake3), derive(Zstd), derive(Brotli),
+           field(factory = ETagHeaderValue, name = etag, trait_name = FileEtagField, global)
+    )
+)]
+pub struct Dist;
+</code></pre>
+</li>
+</ol>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-12-09T12:57:56.470Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[从 Kubernetes 上看软件设计]]></title>
+        <id>https://ixmoyren.github.io/posts/columns/%E4%BB%8E-kubernetes-%E4%B8%8A%E7%9C%8B%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1/</id>
+        <link href="https://ixmoyren.github.io/posts/columns/%E4%BB%8E-kubernetes-%E4%B8%8A%E7%9C%8B%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1/"/>
+        <updated>2025-12-05T06:59:18.349Z</updated>
+        <summary type="html"><![CDATA[设计，就是面对一些必须作答的问题时，给出一个合理的答案]]></summary>
+        <content type="html"><![CDATA[<p>在软件开发中，除开需求，就谈论设计，那无疑空中楼阁。软件开发有很多不同的领域，其设计的侧重点也是不一样的，但究其根源，旨在最大限度利用好硬件资源以提升软件运行效率。但是从事开发这些年的经验来看，不应该只关注软件的运行效率。提升效率，应该关注软件的整个生命周期，即不单单是运行效率，也应该关注开发效率。比方说，为了减轻软件的维护难度，牺牲一些运行效率，提升迭代的速度，反而会取得一些意想不到的效果。再者说，商业上，快速反应，快速摊铺，快速投入，就是一种高效率高收益的策略。</p>
+<p><code>Kubernetes</code> 的设计，可以说就是这种思想的体现。现实世界中，各种庞杂繁乱的需求，给软件开发带来非常高的复杂度。复杂度，不单是编码实现上的复杂。也是催生了更为复杂多样的软件形态，进而软件的部署也愈发复杂。保障软件正常运行，也是软件设计中非常重要的一环。软件形态从一个单体应用，到一个微服务应用。运行环境，也从裸金属机器，到虚拟机，再到容器。运行的节点，也从单一节点，拓展到多节点。</p>
+<p>怎么保障每个服务能够正常通信，能协同工作，甚至保证一致性？怎么保障每个容器能够按照期待顺利启动？怎么保障每个容器能够被监控被管理？怎么让每个节点的资源合理方便地服务于我们的软件？怎么保障每个配置都能应用到每个节点、每个容器、每个服务上呢？</p>
+<p>我们考虑软件怎么分发，以什么形式分发。我们要考虑软件的数据要怎么保存，怎么做二次利用。我们考虑软件要运行在什么平台上，要怎么运行。我们要考虑软件是怎么和外界交互。我们要考虑资源怎么分配，怎么调整，怎么复用，怎么复现。</p>
+<p><code>Kubernetes</code> 就是对这些问题做出了一个很好的回答。软件以容器镜像进行封装，在镜像注册表上进行分发。数据以卷的形式进行分类保存，不同形式的卷，提供不同的特性。软件运行在容器运行时上，屏蔽硬件和操作系统的差异。通过 Ingress 来实现网络通信，也是通过 Gateway API 来调控网络流量，通过 DNS 实现服务发现。而 <code>kubectl</code> 和声明式的配置文件，负责管理各种资源。</p>
+<p>但是，从另外一个角度看，<code>Kubernetes</code> 以复杂对抗复杂，让架构去适应运维，这也让开发的成本和管理成本暴涨。即使有 <code>K3S</code> 这种轻量级的 <code>Kubernetes</code>，让运维稍微不那么复杂，微服务架构带来的管理问题也不容忽视。微服务在大型应用是一种不错的架构，但是对于初创，对于需要快速落地的应用来说，微服务天然不利于沟通。曾经的模块化开发，得益于编程语言和构建工具的进步，再度回到了人们的视线中。应用本身还是一个单体，但是应用按照微服务的理念分成不同的模块，借助条件编译或者运行时加载，实现按需组建应用，无须为多个模块交互和通信而苦恼。将单体封装到
+<code>Kubernetes</code> 的 <code>Pod</code> 中，更能发挥 <code>Kubernetes</code> 本身的优势。</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-12-05T06:59:18.349Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[搭建一个容器镜像注册表]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%AE%B9%E5%99%A8%E9%95%9C%E5%83%8F%E6%B3%A8%E5%86%8C%E8%A1%A8/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%AE%B9%E5%99%A8%E9%95%9C%E5%83%8F%E6%B3%A8%E5%86%8C%E8%A1%A8/"/>
+        <updated>2025-12-03T12:13:55.154Z</updated>
+        <summary type="html"><![CDATA[搭建一个容器镜像注册表，用来给 K3S 集群使用，可以用来推送自己的构建的镜像]]></summary>
+        <content type="html"><![CDATA[<p>K3S 集群获取容器镜像的策略有多种，详情可以查阅<a href="https://docs.k3s.io/zh/blog/2025/11/11/strategies-for-large-images">官方博客</a></p>
+<p>这次，我们需要为 K3S 集群搭建一个私有的镜像 registry。为 registry 选用的服务器是之前按照<a href="/posts/notes/linux-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AE%E7%9A%84%E4%BA%8C%E4%B8%89%E4%BA%8B/">文章</a> 中创建的 KVM 虚拟机，姑且称这台服务器为 <code>starrynight</code>。</p>
+<p>服务器 <code>starrynight</code> 上运行的操作系统是 <code>Fedora Server</code>，使用的容器管理工具是 <code>podman</code>。这篇笔记，后续的操作都是使用 <code>podman</code> 来完成。</p>
+<h2>准备工作</h2>
+<blockquote>
+<p>[!WARNING] 注意
+服务器挂载共享目录，只是为了方便集群间共享同一个文件，减少文件不一致的情形出现</p>
+<p>这种方式，会给集群中引入一个单点依赖。搭建高可用环境，不应该将这种方式应用到实际项目中，应该考虑对象存储或者分布式文件系统</p>
+</blockquote>
+<p>我工作站上的操作系统是 <code>Arch Linux</code>，搭建 registry 的一个设想是，将镜像文件和自签证书保存在工作站上，将这些文件挂载到虚拟机中，可以避免虚拟机损坏或者重装的时候丢失了这些文件。Linux 宿主机和 KVM 虚拟机通过 <code>virtiofs</code> 的方式，方便快捷共享目录，还能保证传输效率。</p>
+<ul>
+<li>在 <code>virt-manager</code> 中关闭虚拟机，内存配置开启了共享内存
+<img src="https://ixmoyren.github.io/_astro/Snipaste_2025-12-03_20-34-41.UYqpaPht_1jdE0g.webp" alt="开启内存共享" /></li>
+<li>在工作站中创建 <code>~/.local/share/containerd/registry</code>，并且将这个目录添加到 <code>virt-manager</code> 的资源池中。选择 <code>Add Hardware</code>，添加一个 <code>Filesystem</code>，驱动选择 <code>virtiofs</code>，源则是刚刚创建的这个 <code>registry</code> 目录，tag 则指定为 <code>registry</code> 即可。配置完成后，点击 <code>Apply</code> 按钮，保存这些配置
+<img src="https://ixmoyren.github.io/_astro/Snipaste_2025-12-03_20-41-34.CohaC9KN_2refsn.webp" alt="为虚拟机添加一个 Filesystem" />
+<img src="https://ixmoyren.github.io/_astro/Snipaste_2025-12-03_20-39-43.5t_U2xPt_1LIh1J.webp" alt="Filesystem 的源和 tag" /></li>
+<li>按照上面的步骤在创建一个 <code>certs</code> 的共享目录，源是 <code>~/.local/share/containerd/certs</code>，tag 指定为 <code>certs</code>，用来保存自签证书</li>
+<li>启动虚拟机，在虚拟机中需要使用 <code>mount</code> 命令挂载 <code>virtiofs</code> 设备，才能正常使用
+<code>mount</code> 的命令如下<pre><code>mkdir -p /opt/containerd/registry/
+mkdir -p /opt/containerd/certs/
+mount -t virtiofs registry /opt/containerd/registry/
+mount -t virtiofs certs /opt/containerd/certs/
+</code></pre>
+</li>
+<li><code>mount</code> 命令不会在虚拟机重启的时候自动挂载，所以需要编辑 <code>/etc/fstab</code> 文件，实现虚拟机重启后自动挂载 <code>virtiofs</code> 设备。往 <code>/etc/fstab</code> 中写入下面的内容<pre><code>registry /opt/containerd/registry virtiofs rw,noatime,_netdev 0 0
+certs /opt/containerd/certs virtiofs rw,noatime,_netdev 0 0
+</code></pre>
+</li>
+</ul>
+<h2>配置 NGINX 和 Hosts</h2>
+<p>我们需要通过 HTTPS 和域名的方式来访问这个私有镜像 registry。为此，我们在 <code>starrynight</code> 服务器上配置一个 NGINX ，用来负责转发 443 端口的 HTTPS 流量。并且将自定义的 registry 的域名写入 <code>starrynight</code> 服务器和 K3S 集群每个节点的 <code>/etc/hosts</code> 中，保证服务器和集群节点能够正常解析这个域名</p>
+<ul>
+<li>安装 <code>nginx</code>，执行命令 <code>dnf install nginx</code></li>
+<li>配置 <code>nginx</code>，将 <code>client_max_body_size 0;</code> 写入 <code>/etc/nginx/nginx.conf</code>，不限制文件上传大小<pre><code>http {
+  log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                    '$status $body_bytes_sent "$http_referer" '
+                    '"$http_user_agent" "$http_x_forwarded_for"';
+
+  access_log  /var/log/nginx/access.log  main;
+  client_max_body_size 0;
+  sendfile            on;
+  tcp_nopush          on;
+  keepalive_timeout   65;
+  types_hash_max_size 4096;
+
+  include             /etc/nginx/mime.types;
+  default_type        application/octet-stream;
+
+  # Load modular configuration files from the /etc/nginx/conf.d directory.
+  # See http://nginx.org/en/docs/ngx_core_module.html#include
+  # for more information.
+  include /etc/nginx/conf.d/*.conf;
+
+  server {
+      listen       80;
+      listen       [::]:80;
+      server_name  _;
+      root         /usr/share/nginx/html;
+
+      # Load configuration files for the default server block.
+      include /etc/nginx/default.d/*.conf;
+  }
+}
+</code></pre>
+</li>
+<li>配置一个 server，用来转发流量。创建 <code>/etc/nginx/conf.d/registry-starrynight.conf</code> 并且写入下面的内容<pre><code>server {
+  listen 443 ssl;
+  server_name registry.starrynight;
+
+  ssl_certificate /opt/containerd/certs/starrynight.crt;
+  ssl_certificate_key /opt/containerd/certs/starrynight.key;
+
+  location / {
+    proxy_pass https://localhost:5001;
+    proxy_request_buffering off;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+</code></pre>
+</li>
+<li>重启 nginx 服务，执行命令 <code>systemctl restart nginx</code></li>
+<li>往 <code>/etc/hosts</code> 中写入 <code>192.168.1.88 starrynight</code> 和 <code>192.168.1.88 registry.starrynight</code>。其中 <code>192.168.1.88</code> 为主机 <code>starrynight</code> 的 IP 地址，<code>starrynight</code> 为主机名，<code>registry.starrynight</code> 这个用来访问 registry 的二级域名</li>
+</ul>
+<h2>自签证书</h2>
+<p>registry 要求的自签证书，可以参考一下<a href="https://distribution.github.io/distribution/about/insecure/#use-self-signed-certificates">官方文档</a></p>
+<ul>
+<li>进入到 <code>/opt/containerd/certs</code> 这个目录中</li>
+<li>通过 openssl 创建一张自签证书，自签证书中的认证信息可以通过直接回车，忽略即可<pre><code> openssl req \
+    -newkey rsa:4096 -nodes -sha256 -keyout starrynight.key \
+    -addext "subjectAltName = DNS:registry.starrynight" \
+    -x509 -days 365 -out starrynight.crt
+</code></pre>
+</li>
+<li>进入到 <code>/etc/pki/ca-trust/source/anchors/</code>，创建一个软链接 <code>ln -s /opt/containerd/certs/starrynight.crt starrynight.crt</code></li>
+<li>执行 <code>update-ca-trust</code>，让系统信任这张自签证书</li>
+</ul>
+<h2>拉取镜像，并且启动容器</h2>
+<p>操作详情，可以参考一下<a href="https://distribution.github.io/distribution/about/deploying/#get-a-certificate">官方文档</a></p>
+<ul>
+<li>使用 podman 获取到镜像，并且启动容器</li>
+</ul>
+<pre><code> podman run -d \
+      --restart=always \
+      --name registry \
+      -v /opt/containerd/certs:/certs \
+      -v /opt/containerd/registry:/var/lib/registry \
+      -e REGISTRY_HTTP_ADDR=0.0.0.0:443 \
+      -e REGISTRY_HTTP_TLS_CERTIFICATE=/certs/starrynight.crt \
+      -e REGISTRY_HTTP_TLS_KEY=/certs/starrynight.key \
+      -p 5001:443 \
+      registry:3
+</code></pre>
+<ul>
+<li>尝试上传镜像</li>
+</ul>
+<pre><code># 拉取一个远程镜像
+podman pull quay.io/fedora/fedora
+# 为这个镜像打上标签
+podman tag quay.io/fedora/fedora:latest registry.starrynight/my-fedora
+# 推送镜像
+podman push registry.starrynight/my-fedora:latest
+</code></pre>
+<ul>
+<li>使用 <code>curl https://registry.starrynight/v2/_catalog</code> 获取信息，正常情况下，会输出 <code>{"repositories":["my-fedora"]}</code></li>
+</ul>
+<h2>使用 systemctl 管理 registry</h2>
+<p>正常来说，podman 在系统重启后，并不会自动拉起容器，所以我们需要将 registry 注册成 systemctl 管理的服务。这一部分也可以参考红帽提供的<a href="https://docs.redhat.com/zh-cn/documentation/red_hat_enterprise_linux/8/html/building_running_and_managing_containers/advantages-of-using-quadlets-over-the-podman-generate-systemd-command_assembly_porting-containers-to-systemd-using-podman">文档</a></p>
+<blockquote>
+<p>[!WARNING] 注意
+<code>podman generate systemd</code> 已经被废弃，不推荐使用这个命令来创建 systemctl 服务</p>
+<p>应该使用 <code>podman quadlet</code> 来创建对应的服务</p>
+</blockquote>
+<h3>创建 systemctl 的 container 文件</h3>
+<ul>
+<li>进入 <code>/usr/share/containers/systemd</code> 目录</li>
+<li>创建 <code>docker-registry.container</code> 文件，写入下面的内容。这个文件中参数，是和 podman 命令对应的，详情可以参考<a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html">文档</a><pre><code>[Unit]
+Description=Docker Registry Container
+
+[Container]
+Image=docker.1ms.run/library/registry:3
+ContainerName=registry
+Volume=/opt/containerd/certs:/certs
+Volume=/opt/containerd/registry:/var/lib/registry
+Environment=REGISTRY_HTTP_ADDR=0.0.0.0:443
+Environment=REGISTRY_HTTP_TLS_CERTIFICATE=/certs/starrynight.crt
+Environment=REGISTRY_HTTP_TLS_KEY=/certs/starrynight.key
+PublishPort=5001:443
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+</li>
+</ul>
+<h3>启动服务</h3>
+<pre><code>systemctl daemon-reload
+systemctl start docker-registry.service 
+</code></pre>
+<h2>在 K3S 集群中使用这个私有注册表</h2>
+<ul>
+<li>在 K3S 集群每个节点中都挂载上一个 <code>virtiofs</code> 设备，源则是工作站中的 <code>~/.local/share/containerd/images</code>, tag 设置为 <code>images</code>，并且将挂载配置写入到 <code>/etc/fstab</code> 中。集群节点内部，将这个 tag 为 <code>images</code> 的 <code>virtiofs</code> 设备挂载到 <code>/var/lib/rancher/k3s/agent/images</code> 下。这个 <code>/var/lib/rancher/k3s/agent/images</code> 目录，也是 K3S 识别本地镜像 tarball 的目录。我们自己打包的镜像，可以放在这个 <code>~/.local/share/containerd/images</code> 下面</li>
+<li>在 K3S 集群每个节点中再挂载一个 <code>virtiofs</code> 设备，源则是我们做自签证书的时候构建的 <code>~/.local/share/containerd/certs</code>，tag 指定为 <code>certs</code>，也要将挂载配置写入到 <code>/etc/fstab</code> 中。保证 K3S 集群拿到的证书是我们自建注册表时提供的证书。集群节点内部，将这个 tag 为 <code>certs</code> 的 <code>virtiofs</code> 设备挂载到 <code>/opt/containerd/certs</code> 下。</li>
+<li>在 K3S 集群的每个节点的 <code>/etc/pki/ca-trust/source/anchors/</code> 目录中创建一个软链接 <code>ln -s /opt/containerd/certs/starrynight.crt starrynight.crt</code>，并且执行 <code>update-ca-trust</code>，让系统信任这张自签证书</li>
+<li><code>~/.local/share/containerd/images</code> 中创建一个 <code>registries.yaml</code> 文件<pre><code>mirrors:
+registry.starrynight:
+  endpoint:
+    - "https://registry.starrynight"
+configs:
+  "registry.starrynight":
+  tls:
+    cert_file: /opt/containerd/certs/starrynight.crt
+    key_file: /opt/containerd/certs/starrynight.key
+    ca_file:
+</code></pre>
+</li>
+<li>在 K3S 集群的 Server 节点中，进入到 <code>/etc/rancher/k3s/</code> 下，创建一个软链接 <code>ln -s /var/lib/rancher/k3s/agent/images/registries.yaml registries.yaml</code></li>
+<li>在每个节点上重启 k3s 服务</li>
+<li>重启服务后，在 <code>/var/lib/rancher/k3s/agent/etc/containerd/certs.d</code> 下，会生成 registry.starrynight 目录<pre><code># /var/lib/rancher/k3s/agent/etc/containerd/certs.d/registry.starrynight/host.toml
+# File generated by k3s. DO NOT EDIT.
+server = "https://registry.starrynight/v2"
+capabilities = ["pull", "resolve", "push"]
+client = [["/opt/containerd/certs/starrynight.crt", "/opt/containerd/certs/starrynight.key"]]
+
+[host]
+
+[host."https://127.0.0.1:6443/v2"]
+  capabilities = ["pull", "resolve"]
+ca = ["/var/lib/rancher/k3s/agent/server-ca.crt"]
+client = [["/var/lib/rancher/k3s/agent/client-k3s-controller.crt", "/var/lib/rancher/k3s/agent/client-k3s-controller.key"]]
+</code></pre>
+</li>
+</ul>
+<h3>验证</h3>
+<pre><code># 拉取镜像
+k3s ctr image pull registry.starrynight/my-fedora:latest
+# 启动一个容器，要停止容器则输入 Ctrl + D
+k3s ctr run --rm --net-host registry.starrynight/my-fedora:latest my-fedora
+# 在开启另一个终端，查看容器
+k3s ctr task ps
+# 或者启动容器的时候，运行一个终端，并且启动 /bin/bash
+k3s ctr run --rm --tty --net-host registry.starrynight/my-fedora:latest my-fedora /bin/bash
+</code></pre>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-12-03T12:13:55.154Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[搭建高可用 K3S 集群]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/%E6%90%AD%E5%BB%BA%E9%AB%98%E5%8F%AF%E7%94%A8-k3s-%E9%9B%86%E7%BE%A4/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/%E6%90%AD%E5%BB%BA%E9%AB%98%E5%8F%AF%E7%94%A8-k3s-%E9%9B%86%E7%BE%A4/"/>
+        <updated>2025-11-30T14:01:21.986Z</updated>
+        <summary type="html"><![CDATA[搭建高可用 K3S 集群，方便用来学习 Kubernetes]]></summary>
+        <content type="html"><![CDATA[<p>作为一名后端开发，虽然说对于运维，不能说精通，但是起码要熟悉。因为只有了解应用部署的形态，才能在架构设计的时候，做到游刃有余，为后续的升级和改造留下空间。</p>
+<p>我经历过单体应用，借助微服务的理念，将其改造成多体应用，容器化部署，最后逐步上云。上云的目的，为了应用能够集群化，可以方便拓展，以应对更大业务数据量。但这个改造过程，无疑是很痛苦的，将一个单体拆分成多个微服务，不单单是一个技术问题，也是一个管理问题，更是一个成本问题。从 <code>Spring Cloud</code> 到 <code>K8S</code>，不是简单说将应用放进容器，更要求应用的架构上能适配 <code>K8S</code> 的架构。<code>K8S</code> 可不单单是容器编排，还有应用生命周期、配置管理、负载均衡等。</p>
+<p>部署一个 <code>K8S</code> 集群需要花费大量精力，好在有 <code>K3S</code>，一个可以在边缘设备上运行 <code>K8S</code> 的 <code>K8S</code> 发行版。<code>K3S</code> 最显著的特点就是方便安装和占用资源小。而一个 <code>K3S</code> 高可用集群，推荐集群节点数量最小是三个。这里我使用 <code>virt-manager</code> 来构建一个包含三个节点的集群，并在这个集群上部署 <code>K3S</code>。</p>
+<blockquote>
+<p>[!WARNING] 注意
+推荐使用 <code>vagrant</code>，这个可以提供更加一致的开发体验，并且可以方便复现环境。我这边不使用 <code>vagrant</code> 的原因是，工作站上的 <code>Arch Linux</code> 只在 AUR 仓库中提供 <code>vagrant</code>。用 AUR 的版本，需要编译，没有配置镜像源的话，国内这种编译后安装的方式，还挺容易出现网络问题的。而直接使用官方二进制包的话，在 <code>Arch Linux</code> 中出现了链接错误，只能说滚动发行版必然会出现的问题。</p>
+<p>基于这些原因，我放弃使用 <code>vagrant</code> 来构建集群，转而使用 <code>virt-manager</code> 手动管理。</p>
+</blockquote>
+<h2>构建一个基础 KVM 镜像</h2>
+<p><code>Fedora</code> 有提供专门的 <code>Cloud</code> 镜像，但是我更想自己从头构建一个基础镜像，这样能够有更多机会练手。基础镜像的操作系统还是选择 <code>Fedora Server</code>。在 <code>KVM</code> 上安装和配置 <code>Fedora Server</code> 的流程，参考<a href="/posts/notes/linux-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AE%E7%9A%84%E4%BA%8C%E4%B8%89%E4%BA%8B/">这篇文章</a>。</p>
+<p><strong>集群中的每一台服务器都应该设置一个主机名，并且集群内，每一台服务器的主机名都是不重复的</strong></p>
+<p>需要注意的点，基础镜像的 <code>qcow2</code> 大小设置为 20G 就足够了。集群存储不够，可以后续挂在新的硬盘上去就可以。而 CPU 和内存，这个可以设置为 2U4G，不够用，可以在 <code>virt-manager</code> 上调整。</p>
+<p>基础镜像在安装好之后，最好设置一个快照，方便我们回滚版本。</p>
+<p>将基础镜像命名为 <code>cyrene</code>.</p>
+<h2>克隆基础镜像</h2>
+<p>在基础镜像上，克隆出三个 KVM 虚拟机。克隆出来的虚拟机，都是有相同 IP 和主机名的，工作站上传的公钥也是一样的。那么这个时候，需要对每个克隆的虚拟机做调整，为每一个虚拟机提供一个唯一的 IP 和主机名，并且在工作站中针对不同虚拟机上传不同的公钥。</p>
+<h2>虚拟机之间相互通信</h2>
+<p>由于虚拟机之间都是提供同样的 gateway，也是同一个网段下的主机，所以这几台虚拟机之间是可以 ping 通的。</p>
+<p>将 IP 和主机名的映射，写入 <code>/etc/hosts</code> 中，方便虚拟机之间使用主机名进行访问</p>
+<p>为每一台虚拟机配置 SSH 的公钥，确保每台虚拟机都可以通过 SSH 进行访问</p>
+<ul>
+<li>
+<p>配置完成的 <code>/etc/hosts</code></p>
+<pre><code># Loopback entries; do not change.
+# For historical reasons, localhost precedes localhost.localdomain:
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+# See hosts(5) for proper format and other examples:
+# 192.168.1.10 foo.example.org foo
+# 192.168.1.13 bar.example.org bar
+192.168.1.10 hyacine
+192.168.1.11 aglaea
+192.168.1.12 castorice
+</code></pre>
+</li>
+<li>
+<p>配置完成的 <code>~/.ssh/config</code></p>
+<pre><code># castorice
+Host castorice
+     Hostname 192.168.1.12
+     User root
+     Port 5789
+     IdentityFile ~/.ssh/castorice_ed25519
+
+# aglaea
+Host aglaea
+     Hostname 192.168.1.10
+     User root
+     Port 5789
+     IdentityFile ~/.ssh/aglaea_ed25519
+
+# hyacine
+Host hyacine
+     Hostname 192.168.1.11
+     User root
+     Port 5789
+     IdentityFile ~/.ssh/hyacine_ed25519
+</code></pre>
+</li>
+</ul>
+<h2>安装 K3S</h2>
+<p>在这个集群上，安装 K3S，方便后续使用，可以查阅 K3S 的<a href="https://docs.k3s.io/">文档</a>，了解 K3S 的安装和使用。</p>
+<p>在 K3S 的<a href="https://docs.k3s.io/blog/2025/03/10/simple-ha">博客</a>中，提到通过一台负载均衡服务器来配置一个基本的 K3S 高可用集群，可以通过这个负载均衡服务器来管理这个 K3S 集群。</p>
+<p>这个基本集群由一台负载均衡服务器 + 三台 K3S Server 组成。</p>
+<h3>安装一台负载均衡服务器</h3>
+<ul>
+<li>通过基础镜像，直接克隆一个服务器，调整 IP（192.168.1.100）、主机名（tribios）、工作站的公钥</li>
+<li>安装负载均衡服务 <code>dnf install haproxy</code></li>
+<li>配置 <code>haproxy</code> 的 <code>frontend</code> 和 <code>backend</code>
+<ul>
+<li>在 <code>/etc/haproxy/conf.d/</code> 中，创建一个 <code>k3s.cfg</code> 文件</li>
+<li><code>k3s.cfg</code> 文件写入下面的内容<pre><code>frontend k3s
+    bind *:6443
+    mode tcp
+    default_backend k3s_server
+
+backend k3s_server
+    mode tcp
+    option tcp-check
+    balance roundrobin
+    server castorice 192.168.1.12:6443 check
+    server aglaea 192.168.1.10:6443 check
+    server hyacine 192.168.1.11:6443 check
+</code></pre>
+</li>
+</ul>
+</li>
+</ul>
+<h3>开放防火墙端口和网段</h3>
+<p><code>Fedora Server</code> 服务器默认开启防火墙，需要在集群每个节点中开放一些端口和网段</p>
+<p>需要防火墙放开 <code>2379/tcp 2380/tcp 5001/tcp 5789/tcp 6443/tcp 8472/tcp 10250/tcp 51820/tcp 51821/tcp 80/tcp 443/tcp 8080/tcp</code> 这些端口，和 <code>10.42.0.0/16 10.43.0.0/16</code> 这两个网段</p>
+<ul>
+<li>开放端口命令 <code>firewall-cmd --add-port={2379,2380,5001,5789,6443,8472,10250,51820,51821,80,443,8080}/tcp --zone=FedoraServer --permanent</code></li>
+<li>开放网段命令 <code>firewall-cmd --add-source={10.43.0.0/16,10.42.0.0/16} --zone=FedoraServer --permanent</code></li>
+<li>令防火墙配置生效 <code>firewall-cmd --reload</code></li>
+</ul>
+<h3>安装 K3S 高可用集群的第一个 server 节点</h3>
+<p>避免因为网络问题，而导致安装失败，可以采用国内的源来安装。我们指定主机 <code>aglaea</code> 作为 server，并且将 token 设置为 myK3S，执行下面的命令即可完成安装</p>
+<p>server 的安装命令为 <code>curl -sfL https://rancher-mirror.rancher.cn/k3s/k3s-install.sh | INSTALL_K3S_MIRROR=cn sh -s - --cluster-init --token myK3s --tls-san 192.168.1.100</code></p>
+<h3>安装 K3S 高可用集群的其余 server 节点</h3>
+<p>我们指定主机 <code>castorice</code> 和 <code>hyacine</code> 作为高可用集群的 server 节点，命令中需要提供 --server 和 --token，执行下面的命令来完成安装</p>
+<p>其余的 server 的安装命令 <code>curl -sfL https://rancher-mirror.rancher.cn/k3s/k3s-install.sh | INSTALL_K3S_MIRROR=cn sh -s - --server https://192.168.1.100:6443 --token myK3s</code></p>
+<h3>验证 K3S 是否安装成功</h3>
+<p>我们在自己的工作站上管理这个 K3S 集群，工作站上使用 <code>sudo pacman -S kubectl</code> 安装 <code>kubectl</code> 命令</p>
+<ol>
+<li>
+<p>在工作站上，创建一个 <code>kube</code> 目录，用来放置 <code>K3S</code> 相关的配置。将主机 <code>aglaea</code> 上的 yaml 保存到本地</p>
+<pre><code># 下载文件
+scp aglaea:/etc/rancher/k3s/k3s.yaml kube/k3s.yaml
+</code></pre>
+</li>
+<li>
+<p>修改 <code>kube/k3s.yaml</code></p>
+<pre><code># 将 127.0.0.1 替换成负载均衡服务器的地址
+ sed -i 's/127.0.0.1/192.168.1.100/' kube/k3s.yaml
+</code></pre>
+</li>
+<li>
+<p>导入配置，并且使用 <code>kubectl</code> 查看集群的状态</p>
+<pre><code># 导入配置
+export KUBECONFIG=kube/k3s.yaml
+# 查看集群状态
+kubectl get nodes
+</code></pre>
+</li>
+</ol>
+<h3>K3S 升级</h3>
+<p>鉴于国内的网络情况，我没有配置 <code>K3S</code> 的自动升级计划，如果需要升级 <code>K3S</code> 那么可以参考官方文档中的<a href="https://docs.k3s.io/zh/upgrades/manual">手动升级</a>部分</p>
+<h2>拓展 K3S 集群</h2>
+<p>我们可以将上面的 K3S 基础高可用集群（一台负载均衡三台 server）进行拓展，形成一个更成熟的高可用集群（两台负载均衡三台 server 三台 agent）。</p>
+<p>具体操作的可参考一下<a href="https://docs.k3s.io/zh/datastore/cluster-loadbalancer">官方文档</a></p>
+<h3>负载均衡调整成两台</h3>
+<ul>
+<li>在主机 <code>tribios</code> 上安装 <code>keepalived</code>，执行命令 <code>dnf install keepalived</code></li>
+<li>调整主机 <code>tribios</code> 的 <code>keepalived</code> 配置<pre><code># 迁移原有的配置
+mv /etc/keepalived/keepalived.conf /etc/keepalived/keepalived.conf.back
+# 写入新的配置
+vim /etc/keepalived/keepalived.conf
+</code></pre>
+<code>/etc/keepalived/keepalived.conf</code> 的内容如下<pre><code>vrrp_script chk_haproxy {
+    script 'killall -0 haproxy'
+    interval 2
+}
+
+vrrp_instance haproxy-vip { 
+   # 网络端口，根据实际情况提供
+   interface enp1s0       
+    # 主机 tribios 作为主节点
+    state MASTER
+    priority 200
+
+    virtual_router_id 51
+    # 虚拟地址
+    virtual_ipaddress {
+        192.168.1.200/24
+    }
+
+    track_script {
+        chk_haproxy
+    }
+}
+</code></pre>
+</li>
+<li>主机 <code>tribios</code> 重启 <code>haproxy</code> 和 <code>keepalived</code> 服务</li>
+<li>将主机 <code>tribios</code> 克隆一个新的虚拟机，命名为 <code>cifera</code>, IP 设置为 <code>192.168.1.101</code>, 并且调整工作站上的公钥</li>
+<li>调整 <code>cifera</code> 中的 <code>keepalived</code> 配置，配置内容如下<pre><code>vrrp_script chk_haproxy {
+    script 'killall -0 haproxy'
+    interval 2
+}
+
+vrrp_instance haproxy-vip {
+   interface enp1s0
+    state BACKUP
+    priority 100
+
+    virtual_router_id 51
+
+    virtual_ipaddress {
+        192.168.122.220/24
+    }
+
+    track_script {
+        chk_haproxy
+    }
+}
+</code></pre>
+</li>
+<li>主机 <code>cifera</code> 重启 <code>haproxy</code> 和 <code>keepalived</code> 服务</li>
+</ul>
+<h3>调整 Server 的 tls-scan</h3>
+<ol>
+<li>
+<p>进入到每台 Server 中，创建一个 <code>/etc/rancher/k3s/config.yaml</code>，往这个文件中写入下面的内容</p>
+<pre><code>token: "myK3s"
+tls-san: 192.168.122.220
+debug: true
+embedded-registry: true
+supervisor-metrics: true
+</code></pre>
+</li>
+<li>
+<p>在每台 Server 中，创建一个 <code>/etc/rancher/k3s/registries.yaml</code>，写入下面的内容</p>
+<pre><code>mirrors: 
+  docker.io: 
+  registry.k8s.io: 
+</code></pre>
+<p>国内如果无法正常拉取 <code>docker.io</code> 和 <code>registry.k8s.io</code> 的镜像，可以配置 k3s 的 <code>endpoint</code></p>
+<pre><code>mirrors:
+  docker.io:
+    endpoint:
+      - "https://docker.m.daocloud.io"
+  registry.k8s.io:
+    endpoint:
+      - "https://k8s.m.daocloud.io"
+</code></pre>
+</li>
+<li>
+<p>等待 K3S 自我更新配置</p>
+</li>
+<li>
+<p>在工作站中，修改 <code>kube/k3s.yaml</code></p>
+<pre><code># 将 192.168.1.100 替换成负载均衡服务器的地址
+ sed -i 's/192.168.1.100/192.168.1.200/' kube/k3s.yaml
+</code></pre>
+</li>
+<li>
+<p>在工作站中，执行 <code>kubectl get nodes</code>，输出下面的内容</p>
+<pre><code>NAME        STATUS   ROLES                       AGE   VERSION
+aglaea      Ready    control-plane,etcd,master   38h   v1.33.6+k3s1
+castorice   Ready    control-plane,etcd,master   38h   v1.33.6+k3s1
+hyacine     Ready    control-plane,etcd,master   38h   v1.33.6+k3s1
+</code></pre>
+</li>
+</ol>
+<h3>创建三台 Agent 节点</h3>
+<ol>
+<li>通过基础镜像 <code>cyrene</code> 克隆出三个 Agent 节点，分别是 <code>helektra</code>(192.168.1.13)，<code>cerydra</code>(192.168.1.14)，<code>phainon</code>(192.168.1.15)</li>
+<li>开放端口和网段，和 Server 节点配置防火墙的操作一致</li>
+<li>在每台 Agent 服务器上安装 <code>K3S</code> 并且注册成 <code>Agent</code><pre><code>curl -sfL https://rancher-mirror.rancher.cn/k3s/k3s-install.sh | INSTALL_K3S_MIRROR=cn sh -s - agent --server https://192.168.1.200:6443 --token myK3s
+</code></pre>
+</li>
+<li>在工作站中，执行 <code>kubectl get nodes</code>，输出下面的内容<pre><code>NAME        STATUS   ROLES                       AGE   VERSION
+aglaea      Ready    control-plane,etcd,master   38h   v1.33.6+k3s1
+castorice   Ready    control-plane,etcd,master   38h   v1.33.6+k3s1
+cerydra     Ready    &lt;none&gt;                      39m   v1.33.6+k3s1
+helektra    Ready    &lt;none&gt;                      39m   v1.33.6+k3s1
+hyacine     Ready    control-plane,etcd,master   38h   v1.33.6+k3s1
+phainon     Ready    &lt;none&gt;                      39m   v1.33.6+k3s1
+</code></pre>
+</li>
+</ol>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-30T14:01:21.986Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Fedora 系统下安装 Kafka]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/fedora-%E7%B3%BB%E7%BB%9F%E4%B8%8B%E5%AE%89%E8%A3%85-kafka/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/fedora-%E7%B3%BB%E7%BB%9F%E4%B8%8B%E5%AE%89%E8%A3%85-kafka/"/>
+        <updated>2025-11-28T12:14:32.764Z</updated>
+        <summary type="html"><![CDATA[dnf 没有收录 kafka，需要手动安装 kafka，也需要做一些额外的配置，方便管理和使用 kafka]]></summary>
+        <content type="html"><![CDATA[<h3>准备工作</h3>
+<p>Kafka 的安装包中没有 <code>JRE</code>，所以需要安装 <code>JDK</code>，才能正常启动 Kafka</p>
+<pre><code>dnf install java-25-openjdk-devel
+</code></pre>
+<blockquote>
+<p>[!WARNING] 注意<br />
+Kafka 4.1 要求 Java 的版本需要是 Java17 或者更高的版本，而在 Fedora 下需要在软件包后指定 devel 表明这个开发工具包，java-25-openjdk-devel 才是一个完整的 JDK 开发环境</p>
+</blockquote>
+<h3>获取 Kafka 的安装包</h3>
+<p>可以通过 wget 命令下载 Kafka 的安装包，安装包解压后，将所有的文件都复制到 <code>/opt/kafka</code></p>
+<pre><code>cd /tmp
+# 下载
+wget https://downloads.apache.org/kafka/3.9.0/kafka_2.13-3.9.0.tgz
+# 解压到当前目录
+tar -xzf kafka_2.13-4.1.1.tgz
+# 将解压之后的文件夹转移到新的目录下
+mkdir -p /opt/kafka
+mv kafka_2.13-4.1.1/* /opt/kafka
+</code></pre>
+<h3>配置 Kafka</h3>
+<p>Kafka 4.1 版本默认采用 KRAFT 模式，故不需要给 Kafka 在安装一个 Zookeeper</p>
+<ol>
+<li>配置 server 的日志目录</li>
+</ol>
+<ul>
+<li>
+<p>先创建日志目录</p>
+<pre><code>mkdir -p /var/log/kafka/combined
+</code></pre>
+</li>
+<li>
+<p>修改 Kafka 服务器配置</p>
+<pre><code>cd /opt/kafka
+vim config/server.properties
+</code></pre>
+<p>在 <code>server.properties</code> 中指定 <code>log.dirs</code></p>
+<pre><code>log.dirs=/var/log/kafka/combined
+</code></pre>
+</li>
+</ul>
+<ol>
+<li>
+<p>创建集群 UUID</p>
+<pre><code>cd /opt/kafka
+KAFKA_CLUSTER_ID="$(bin/kafka-storage.sh random-uuid)"
+bin/kafka-storage.sh format --standalone -t $KAFKA_CLUSTER_ID -c config/server.properties
+</code></pre>
+</li>
+</ol>
+<h4>使用 <code>systemctl</code> 管理 Kafka</h4>
+<p>Kafka 可以由脚本直接启动，但是我想将 Kafka 设置成系统服务，使用 <code>systemctl</code> 来启动 Kafka。需要创建一个 <code>systemd</code> 的 <code>unit file</code></p>
+<ul>
+<li>
+<p>创建服务文件</p>
+<pre><code>vim /usr/lib/systemd/system/kafka.service
+</code></pre>
+</li>
+<li>
+<p><code>kafka.service</code> 的内容如下</p>
+<pre><code>[Unit]
+Description=Apache Kafka Service
+Documentation=https://kafka.apache.org/documentation/
+Requires=network.target
+
+[Service]
+Type=simple
+User=kafka
+Group=kafka
+Environment="JAVA_HOME=/usr/lib/jvm/java-21-openjdk"
+WorkingDirectory=/opt/kafka
+ExecStart=/opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+ExecStop=/opt/kafka/bin/kafka-server-stop.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+</li>
+</ul>
+<h4>创建用户和用户组</h4>
+<p>Kafka 服务有 kafka 用户和 kafka 用户组，需要创建对应的用户和用户组</p>
+<pre><code>useradd -r -s /usr/bin/bash kafka
+# 调整目录所属的用户和用户组
+chown -R kafka:kafka /var/log/kafka
+chown -R kafka:kafka /opt/kafka/
+</code></pre>
+<h4>启动服务</h4>
+<pre><code>systemctl daemon-reload
+systemctl start kafka.service
+# 检查服务状态
+systemctl status kafka.service
+</code></pre>
+<p><strong>如果服务没有正常启动，可以使用 <code>journalctl -u kafka.service</code> 查看日志</strong></p>
+<p>可以使用 <code>systemctl enable kafka.service</code> 命令将服务设置为开机自启动</p>
+<h4>验证服务是否正常运行</h4>
+<ol>
+<li>
+<p>创建主题</p>
+<pre><code>cd /opt/kafka
+# 创建一个主题
+bin/kafka-topics.sh --create --topic quickstart-events --bootstrap-server localhost:9092
+</code></pre>
+</li>
+<li>
+<p>发送消息</p>
+<p>运行控制台创建者客户端，将一些事件第一步创建的主题中。默认情况下，您输入的每一行都会导致将单独的事件写入主题。</p>
+<pre><code>bin/kafka-console-producer.sh --topic quickstart-events --bootstrap-server localhost:9092
+&gt;This is my first event
+&gt;This is my second event
+</code></pre>
+</li>
+<li>
+<p>读取消息</p>
+<p>打开另一个终端会话并运行控制台使用者客户端以刚刚创建的事件：</p>
+<pre><code>bin/kafka-console-consumer.sh --topic quickstart-events --from-beginning --bootstrap-server localhost:9092
+This is my first event
+</code></pre>
+</li>
+</ol>
+<h4>开放端口，方便工作站访问 Kafka 服务</h4>
+<p><strong>因为使用的是 <code>server.properties</code> 作为启动的配置文件，开放端口需要配置的项也是在这个文件里面配置</strong></p>
+<pre><code>cd /opt/kafka
+# 修改配置
+vim config/server.properties
+</code></pre>
+<p>修改 <code>server.properties</code> 中 <code>listeners</code> 和 <code>advertised.listeners</code></p>
+<pre><code>listeners=PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+advertised.listeners=PLAINTEXT://192.168.122.100:9092,CONTROLLER://192.168.122.100:9093
+</code></pre>
+<p>修改了配置之后，需要重启 Kafka 服务，并且将 9092 和 9093 端口放开防火墙限制</p>
+<pre><code># 重启服务
+systemctl restart kafka.service
+# 开放防火墙端口
+firewall-cmd --add-port=9093/tcp --zone=FedoraServer --permanent
+firewall-cmd --add-port=9092/tcp --zone=FedoraServer --permanent
+firewall-cmd --reload
+</code></pre>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-28T12:14:32.764Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Fedora 系统更新]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/fedora-%E7%B3%BB%E7%BB%9F%E6%9B%B4%E6%96%B0/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/fedora-%E7%B3%BB%E7%BB%9F%E6%9B%B4%E6%96%B0/"/>
+        <updated>2025-11-28T09:50:03.866Z</updated>
+        <summary type="html"><![CDATA[Fedora 系统的更新并非执行一条命令即可，还需要多做几步操作]]></summary>
+        <content type="html"><![CDATA[<p><code>Fedora</code> 系统的更新，涉及当前应用更新和版本升级，不像 <code>Arch Linux</code> 更新一样只需要一条命令即可。对于版本升级，需要做一些清理工作。</p>
+<p>:::warning 需要注意的是，更新中涉及的命令都是在 root 用户下执行的
+:::</p>
+<h2>更新系统组件和应用</h2>
+<p>更新服务器的组件，可以使用下面的几个命令，并且更新完成后，对系统做一下清理</p>
+<pre><code>dnf check-update
+dnf upgrade
+dnf autoremove
+dnf clean all
+</code></pre>
+<h2>系统大版本更新</h2>
+<p><code>Fedora</code> 大版本，也是相对频繁的，对大版本升级，需要参考一下<a href="https://docs.fedoraproject.org/en-US/quick-docs/dnf-system-upgrade/">官方的文档</a>。下面是主要操作的一些记录。</p>
+<pre><code>dnf upgrade --refresh
+dnf install dnf-plugin-system-upgrade
+dnf system-upgrade download --releasever=43
+dnf system-upgrade reboot
+dnf install rpmconf
+rpmconf -a
+dnf repoquery --unsatisfied
+dnf repoquery --duplicates
+dnf list extras
+dnf remove $(dnf repoquery --extras --exclude=kernel,kernel-\*)
+dnf autoremove
+</code></pre>
+<p>执行脚本，清理旧的内核</p>
+<pre><code>#!/usr/bin/env bash
+
+old_kernels=($(dnf repoquery --installonly --latest-limit=-1 -q))
+if [ "${#old_kernels[@]}" -eq 0 ]; then
+    echo "No old kernels found"
+    exit 0
+fi
+
+if ! dnf remove "${old_kernels[@]}"; then
+    echo "Failed to remove old kernels"
+    exit 1
+fi
+
+echo "Removed old kernels"
+exit 0
+</code></pre>
+<p>继续执行命令</p>
+<pre><code>dnf install symlinks
+symlinks -r /usr | grep dangling
+symlinks -r -d /usr
+rpm --rebuilddb
+dnf distro-sync
+dnf distro-sync --allowerasing
+fixfiles -B onboot
+</code></pre>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-28T09:50:03.866Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Linux 服务器安装和配置的二三事]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/linux-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AE%E7%9A%84%E4%BA%8C%E4%B8%89%E4%BA%8B/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/linux-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AE%E7%9A%84%E4%BA%8C%E4%B8%89%E4%BA%8B/"/>
+        <updated>2025-11-28T06:52:38.464Z</updated>
+        <summary type="html"><![CDATA[从零开始安装一台服务器，并且将其配置好，达到一个使用称手使用称心的地步]]></summary>
+        <content type="html"><![CDATA[<p>我常用的工作站，是自己搭配搭建的一台主机，操作系统采用 <code>Arch Linux</code>，图形界面采用 <code>KDE Plasma</code> + <code>Wayland</code> 的组合。我平时喜欢滚动更新。在工作或者学习中，势必会用到一些常用的通常运行在服务器上的软件，比如数据库、消息队列、搜索引擎等。如果将这些软件一股脑安装在 <code>Arch Linux</code> 工作站上，不是一个很好的决策。我采用的方法是，将这些服务器软件安装在一台安装了 <code>Linux</code> 系统的虚拟机上。既方便管理这些服务器软件，也方便迁移，同时也不会受到工作站滚动更新的影响。</p>
+<h2>操作系统和虚拟机软件的选择</h2>
+<p>对于服务器的 <code>Linux</code> 发行版，我选择 <code>Fedora Server</code>。原因在于 <code>Fedora Server</code> 是 <code>Redhat</code> 的上游，并且足够新。我需要的是一个不怎么滚动的新的服务器 <code>Linux</code> 发行版。这里也可以选择 <code>Debian</code>，但我比较欣赏 <code>Fedora Server</code> 激进的风格，这种风格为 <code>Linux</code> 世界带来一些新颖的变化。不选择 <code>NixOS</code> 原因，只是它不好上手，不然 <code>Nix</code> 的不可变理念，挺符合我的技术口味的。</p>
+<p>而 <code>Linux</code> 上的虚拟机，我则采用 <code>QEMU/KVM</code>，管理应用则是 <code>virt-manager</code>。<code>QEMU/KVM</code> 性能好，也得到积极的维护，而 <code>virt-manager</code> 则是上手方便，图形界面操作简洁。毕竟，和服务器都是通过终端和 SSH 进行交互，所以这里只需要一个能够方便快捷地安装虚拟机的应用即可。</p>
+<h2>虚拟机需要关注的配置项</h2>
+<ol>
+<li>
+<p>需要手动创建 <code>Disk Image</code>，而不是使用 <code>virt-manager</code> 的默认配置。这样可以指定 <code>Disk Image</code> 的存储位置，格式就选择 <code>qcow2</code></p>
+</li>
+<li>
+<p><code>virt-manager</code> 创建虚拟机的最后一步，要选择<code>先配置再安装</code>，网络选择 <code>NAT</code> 即可（选择其他的类型，需要网卡支持，一般来说，如果没有将这台虚拟机共享给局域网其他主机使用的需求，那么 <code>NAT</code> 就是最简单方便的一种网络连接方式）。</p>
+</li>
+<li>
+<p>虚拟机的芯片组和引导系统，采用 <code>Q35</code> + <code>UEFI</code></p>
+</li>
+<li>
+<p>CPU 配置要勾选 <code>Copy host CPU configuration(host-passthrough)</code></p>
+</li>
+<li>
+<p>Memory 勾选 <code>Enable shared memory</code></p>
+</li>
+<li>
+<p>VirtIO Disk 确认 <code>Disk bus</code> 选中的类型是 <code>VirtIO</code></p>
+</li>
+<li>
+<p>NIC 确认 <code>Device model</code> 选中的类型是 <code>virtio</code></p>
+</li>
+<li>
+<p>其他选项，保持默认即可</p>
+</li>
+</ol>
+<h2><code>Fedora</code> 安装时的关注点</h2>
+<p>主要是磁盘分区和创建账户，这两处地方需要小心</p>
+<h3>磁盘分区</h3>
+<p>磁盘的分区格式为 <code>GPT</code>，主要分区采用 <code>Btrfs</code> 文件系统</p>
+<table>
+<thead>
+<tr>
+<th>挂载点</th>
+<th>类型</th>
+<th>大小</th>
+<th>文件系统</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/boot/efi</td>
+<td>EFI 系统分区</td>
+<td>1 GB</td>
+<td>vFat</td>
+<td>必须</td>
+</tr>
+<tr>
+<td>/boot</td>
+<td>标准分区</td>
+<td>1 GB</td>
+<td>XFS</td>
+<td>/boot 目前还不支持 Btrfs</td>
+</tr>
+<tr>
+<td>/</td>
+<td>Btrfs 卷</td>
+<td>剩余空间</td>
+<td>Btrfs</td>
+<td>使用 Btrfs 卷代替独立分区</td>
+</tr>
+</tbody>
+</table>
+<h3>账户创建</h3>
+<p>创建 <code>root</code> 用户的时候，可以选择<code>允许使用 SSH 登录 ROOT 用户</code></p>
+<h2><code>Fedora</code> 安装后配置</h2>
+<p>:::warning 需要注意的是，这些配置中涉及的命令都是在 root 用户下执行的</p>
+<p>Fedora Server 安装后，默认启动了 sshd 服务，如果在创建 root 用户的时候，允许使用 SSH 登录 root 用户，那么后续的操作都可以在工作站的终端借助 SSH 进行操作
+:::</p>
+<h3>安装 vim 和 fish</h3>
+<p>默认情况下 <code>Fedora</code> 自带 <code>vi</code>，这个编辑器比较原始，没有 <code>vim</code> 好用。我喜欢用 <code>fish</code> 这个开箱即用且人体工程学一级棒的 <code>shell</code>。<code>fish</code> 相比 <code>zsh</code> 来说，<code>fish</code> 无须配置就能满足我的需求，然而 <code>zsh</code> 通常还要拉取一个 <code>oh-my-zsh</code> 的配置仓库。</p>
+<pre><code># 安装应用
+dnf install vim fish
+# 修改当前用户的默认 shell
+chsh -s /usr/bin/fish
+</code></pre>
+<p>重启或者注销用户后，就可以体验 <code>fish</code> 作为默认 <code>shell</code> 了。</p>
+<h3>关闭 <code>SELinux</code></h3>
+<p>正常情况下 <code>Fedora</code> 默认启用 <code>SELinux</code>，这个虽然可以保障安全，但是操作特别繁琐，对于一台用于开发的虚拟机服务器来说，大可不必开启这一个功能。</p>
+<ol>
+<li>
+<p>编辑 SELinux 配置文件</p>
+<pre><code>vim /etc/selinux/config
+</code></pre>
+</li>
+<li>
+<p>将 <code>SELINUX=enforcing</code> 调整为 <code>SELINUX=disabled</code></p>
+</li>
+<li>
+<p>保存修改后，重启系统</p>
+</li>
+<li>
+<p>重启系统后，运行 <code>getenforce</code>，如果输出 <code>Disabled</code>，则表示 <code>SELinux</code> 关闭</p>
+</li>
+</ol>
+<h3>配置服务器名称</h3>
+<p>可以使用 <code>hostnamectl hostname '名字'</code> 来调整服务器名称</p>
+<h3>关闭 IPv4 DHCP 和配置一个静态 IP</h3>
+<p>因为工作站上，有很多软件的配置都是使用固定的服务器 IP。服务器有可能重装或者迁移等，为了减少工作站的软件配置，这里需要将服务器的 IP 固定下来。<code>Fedora</code> 默认使用 <code>nmcli</code> 来管理网络，所以接下来的操作都使用 <code>nmcli</code> 来操作。</p>
+<p>需要确认 DHCP 为虚拟机分配的网关和 DNS，可以使用命令 <code>nmcli device show enp1s0</code> 来查看这两个的配置</p>
+<pre><code># 修改 IPv4 地址、子网掩码（用CIDR表示）
+sudo nmcli connection modify "enp1s0" ipv4.addresses "192.168.1.100/24"
+# 设置网关
+nmcli connection modify "enp1s0" ipv4.gateway "192.168.122.1"
+# 设置 DNS
+nmcli connection modify "enp1s0" ipv4.dns "192.168.122.1"
+# 将获取 IP 的方式从自动（DHCP）改为手动（静态）
+sudo nmcli connection modify "enp1s0" ipv4.method manual
+# 重启网卡，使更改生效
+nmcli connection down "enp1s0" &amp;&amp; nmcli connection up "enp1s0"
+# 验证新 IP 是否生效
+ip addr show dev enp1s0
+# 验证是否能正常访问公网
+ping baidu.com
+</code></pre>
+<h3>配置服务器上的 SSHD</h3>
+<p>配置 SSHD，方便在工作站上终端来操作服务器，这样就可以不使用 <code>virt-manager</code> 的虚拟控制台了。</p>
+<p>进入到 <code>/etc/ssh/sshd_config.d</code> 中，创建一个 <code>sshd</code> 的配置文件，我一般命名为 <code>02-my.conf</code>，配置文件中写入下面的内容</p>
+<pre><code># 端口配置为 4321
+Port 4321
+# 取消使用 ~/.ssh/.rhosts 做为认证
+IgnoreRhosts yes
+HostbasedAuthentication no
+# 开启密码验证
+PasswordAuthentication yes
+# 不允许以空的密码登入
+PermitEmptyPasswords no
+# 显示上次登入的信息
+PrintLastLog yes
+GSSAPIAuthentication no
+</code></pre>
+<h3>重启 sshd 服务和开放防火墙端口</h3>
+<pre><code># 重启 sshd 服务
+systemctl restart sshd
+# 获取活动的 zone
+firewall-cmd --get-active-zones
+# 开放防火墙端口
+firewall-cmd --add-port=4321/tcp --zone=上一个命令中输出的任意一个结果 --permanent
+# 重载 firewall 的配置
+firewall-cmd --reload
+#查看添加的端口 
+firewall-cmd --list-ports
+</code></pre>
+<h3>在工作站上验证是否可以使用 ssh 访问服务器</h3>
+<pre><code># ssh 用户名@IP -p 端口
+ssh root@192.168.1.100 -p 4321
+</code></pre>
+<h3>配置公钥访问服务器，不使用密码访问</h3>
+<p>在工作站中，生成公钥和私钥，加密协议推荐使用 <code>ed25519</code>，安全性更强，并且生成的公钥长度短，网络传输友好</p>
+<pre><code># ssh-keygen -t ed25519 -f "指定存储密钥的文件的名称" -C "设置注释文字"
+ssh-keygen -t ed25519 -f ~/.ssh/fedora_ed25519 -C "fedora_server"
+</code></pre>
+<p>将工作站生成的公钥上传到服务器中</p>
+<pre><code># ssh-copy-id -i 公钥文件所在路径 -p 端口 用户名@端口
+ssh-copy-id -i ~/.ssh/fedora_ed25519.pub -p 4321 root@192.168.122.100
+</code></pre>
+<p>:::tip 这一步也可以手动操作</p>
+<p>在工作站中查看并复制公钥内容</p>
+<pre><code>cat ~/.ssh/fedora_ed25519.pub
+</code></pre>
+<p>登录服务器，在当前用户的用户目录下（这里是 root 用户，即在 /root 下） 创建一个 .ssh 目录，将工作站中的公钥添加到 authorized_keys 文件，并且将 authorized_keys 文件的权限设置为 600</p>
+<pre><code>echo "刚才复制的公钥内容" &gt;&gt; ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+</code></pre>
+<p>:::</p>
+<p>禁用服务器上的 SSH 密码登录</p>
+<p>编辑 <code>/etc/ssh/sshd_config.d/02-my.conf</code>, 将 <code>PasswordAuthentication</code> 设置为 <code>no</code>，添加 <code>PubkeyAuthentication yes</code></p>
+<pre><code># 端口配置为 4321
+Port 4321
+# 取消使用 ~/.ssh/.rhosts 做为认证
+IgnoreRhosts yes
+HostbasedAuthentication no
+# 使用公钥验证
+PubkeyAuthentication yes
+# 不开启密码验证
+PasswordAuthentication no
+# 不允许以空的密码登入
+PermitEmptyPasswords no
+# 显示上次登入的信息
+PrintLastLog yes
+GSSAPIAuthentication no
+</code></pre>
+<p>最后，重启服务器的 <code>sshd</code> 服务</p>
+<h3>工作站上配置 <code>~/.ssh/config</code></h3>
+<p>通过配置 config，可以简述 ssh 的命令，不需要输入大量参数</p>
+<p>通过 <code>touch</code> 命令创建 <code>~/.ssh/config</code> 文件，将下面的内容保存到这个文件中</p>
+<pre><code># Fedora Server
+Host fedora
+        Hostname 192.168.1.100
+        User root
+        Port 5789
+        IdentityFile ~/.ssh/fedora_server_ed25519
+</code></pre>
+<p>后续，可以通过 <code>ssh fedora</code> 的方式访问服务器了</p>
+<h3>关闭服务器的 Cockpit 服务</h3>
+<pre><code>systemctl stop cockpit.socket
+systemctl stop cockpit.service
+systemctl disable cockpit.socket
+</code></pre>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-28T06:52:38.464Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[清溪奔快]]></title>
+        <id>https://ixmoyren.github.io/posts/poems/%E6%B8%85%E6%BA%AA%E5%A5%94%E5%BF%AB/</id>
+        <link href="https://ixmoyren.github.io/posts/poems/%E6%B8%85%E6%BA%AA%E5%A5%94%E5%BF%AB/"/>
+        <updated>2025-11-25T07:17:46.526Z</updated>
+        <summary type="html"><![CDATA[将一段旅途停在一个不确定的终点]]></summary>
+        <content type="html"><![CDATA[<p>清溪奔快，不管青山碍</p>
+<p>桌子上，抄起笔记本，拿起钢笔，在展开的格子纸上写写画画</p>
+<p>用蓝色的墨，用凌乱的字，牵连丝缕思绪</p>
+<p>明净的窗扉，总拦不住外边飞驰的风声</p>
+<p>靠着椅子，茫然顾盼，只有秒针还在回应滴答</p>
+<p>往昔飘散在何处，此时应该有些涟漪泛起</p>
+<p>白驹奔忙，苍狗也默不作声</p>
+<p>也许</p>
+<p>明日会是昨日的今日</p>
+<p>如果在一段旅途的终点，溯游而上</p>
+<p>我会和曾经那个执拗的小孩相遇么</p>
+<p>那条去上学的路，盘在丘岭的腰间，卧在田野的头上，延绵起伏</p>
+<p>在春天和秋天，阳光又柔媚的时候</p>
+<p>稻苗还没有抽穗，纵然凉风狂荡，它照旧会倔强地挺立</p>
+<p>即便，我们插肩而过，也不应该徒增恍惚的沉默</p>
+<p>也是在此刻，回望来处，那些空缺对话，徒然自恼，遥荡恣睢</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-25T07:17:46.526Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[你的陪伴]]></title>
+        <id>https://ixmoyren.github.io/posts/essays/%E4%BD%A0%E7%9A%84%E9%99%AA%E4%BC%B4/</id>
+        <link href="https://ixmoyren.github.io/posts/essays/%E4%BD%A0%E7%9A%84%E9%99%AA%E4%BC%B4/"/>
+        <updated>2025-11-20T11:16:19.341Z</updated>
+        <summary type="html"><![CDATA[有你在，也许可以温和地走进那个深夜]]></summary>
+        <content type="html"><![CDATA[<p>今天是你的生日，过完今天，你也满了七岁。在猫猫的世界里，你也算是到了中年。和我一样，不知不觉间到了中年。</p>
+<p>你陪着我，也有五年的时间。想起第一次见到你的时候，你可胆小了呢，蜷缩着躲在柜子里面。柜子并没有装上木质的门，只是挂着一块深蓝色的帘布。我急不可耐地掀开门帘，你圆溜溜的黑眼睛盯着我，弓起的身体在不住地颤抖。有一些些小可怜，但是我又很想逗逗你。后来，我用了小零食，就是化毛膏，才顺利把你给引诱出柜子。还耍了一点心机，特意把化毛膏挤在手指上，让你添到我的手指。这样来呢，你不仅仅可以吃到零食，还能快速习惯我的味道。</p>
+<p>于是乎，第二天，你对我就没有什么戒备心，把我不再当作敌人。我把我带来的背包放在了柜子里面，后面几天你一直用自己的小脑袋蹭这个背包。我走的时候，黑色的背包上面，粘上了一层黄色的毛。真的没有想到，你这么喜欢这个背包，这么想在这个背包上留下自己的味道。后面，看到你趴在沙发的一张照片，眼神里面满是不开心和委屈。原来我的到来，把你熟悉的位置给抢占了。你可不开心呢。为此，我们笑话过好多次你这一个场景。</p>
+<p>后来，因为一些原因，你和我一起待了很久。我开始接手你生活中的点点滴滴，换水呀，加粮呀，铲猫砂呀，剪指甲呀，顺毛呀，清理屁股呀。我也陪着你度过猫生中的几件大事，绝育，坐飞机，搬到新的城市定居。虽然你生病的时候，得需要两个人，才能给顺利给你上药或喂药。而最近呢，我已经能自己一个人给你喂药。而后，也该是我独自给你洗耳朵了。不过洗耳朵，应该是难度很高的一次挑战。我想，你应该不会为此生气太多，洗好耳朵，你身体也会舒服不少呢。毕竟，你也是一只很好哄也很乖巧的小猫猫。</p>
+<p>总在不知不觉中，你变得和我更加亲近，特别喜欢趴着我的键盘，要我陪你玩。每次出门，我们都要牵挂你很多。也感慨过很多次，因为有你在，都不想出门太久，舍不得你独自在家。你呀，可不单单是陪着我们呢。这几年，你也历经不少风波，而你待我始终如一。每次搬家，对于你来说，都是一次大挑战。</p>
+<p>你开始没有以前活泼了，开始更喜欢睡觉。我有些不忍心想起，你也和我一样步入中年了呢。</p>
+<p>有时候，深夜里面，我看着空荡的房子，莫名升起一阵恐惧，仿佛要被漆黑的凝寂给吞没。多亏有你呀，一声声呼唤，打破了这幽怨的禁锢。多亏有你呀，一次次亲昵，打散了这淡漠的孤单。有时候，你会要我陪在你身边，眼睛里面仿佛透着落寞。有时候，你又会独自待着，不会来打扰我。我不禁想，你的世界是什么样子的呢？你眼中的世界，和我眼中的世界，会不会有什么不同呢？</p>
+<p>有你在，夜也是良夜。有你在，温柔也该包裹这可能不是良夜的夜晚，即便这个夜晚已经很深了。</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-20T11:16:19.341Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Rust 中使用 xtask 来管理项目中的各种自动化操作]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/rust-%E4%B8%AD%E4%BD%BF%E7%94%A8-xtask-%E6%9D%A5%E7%AE%A1%E7%90%86%E9%A1%B9%E7%9B%AE%E4%B8%AD%E7%9A%84%E5%90%84%E7%A7%8D%E8%87%AA%E5%8A%A8%E5%8C%96%E6%93%8D%E4%BD%9C/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/rust-%E4%B8%AD%E4%BD%BF%E7%94%A8-xtask-%E6%9D%A5%E7%AE%A1%E7%90%86%E9%A1%B9%E7%9B%AE%E4%B8%AD%E7%9A%84%E5%90%84%E7%A7%8D%E8%87%AA%E5%8A%A8%E5%8C%96%E6%93%8D%E4%BD%9C/"/>
+        <updated>2025-11-17T12:33:56.163Z</updated>
+        <summary type="html"><![CDATA[使用 xtask 即（rust + cargo）管理项目中的各种自动化操作，减少引入额外的工具，降低项目维护的复杂度]]></summary>
+        <content type="html"><![CDATA[<p>一个大型项目中，免不了需要使用一些额外的工具来管理项目中的各种自动化操作，常见的工具有 <code>make</code> <code>just</code> 等。如果项目十分复杂，那么甚至会引入一门脚本语言和相关的工具来封装这下操作，比如 <code>Bash</code> <code>Python</code> 等。</p>
+<p>引入这些工具，无可厚非，但是会引来一些不同问题。第一，引入这些工具或者脚本语言，意味着接触这个项目的人，需要额外掌握一种工具或者一门脚本语言的知识。第二，如果这些工具或者脚本语言封装的自动化操作，愈来愈复杂，那么维护的成本非常大。第三，如何跨平台，这些工具或者脚本语言，并不一定能顺利跨平台，意味有可能需要为不同的平台引入不同的脚本。</p>
+<p>于是，<a href="https://github.com/matklad">matklad</a> 提出了使用 <code>xtask</code> 管理项目中的各种自动化操作，并且提供了<a href="https://github.com/matklad/cargo-xtask">一个示例</a> 来阐述 <code>xtask</code> 的理念。简单来说，<code>xtask</code> 就是用 <code>Rust</code> 代码和 <code>Cargo</code> 模块，封装和管理这些自动化操作，无须引入额外的工具和脚本语言。同时，<code>xtask</code> 的里面，在一些大型项目中如 <code>Cargo</code> 上取得了不错的成效。另一方面 <code>Rust</code> 官方的基础设施维护团队也在用 <code>Rust</code> 重写维护基础设施的各类脚本，以更高的效率推进基础设施的更新和迭代。</p>
+<h2>理念</h2>
+<p><code>xtask</code> 本质上就是用 <code>Rust</code> 代码来编写各种操作命令，同时它也是一个 <code>Cargo</code> 管理的子模块。不是很准确的说，就是用 <code>Rust</code> 来完成脚本语言的工作。</p>
+<p><code>Rust</code> 当成脚本写，是否可行？如果单单 <code>Rust</code> 本身，自然替代脚本是不太可能。脚本的优势，在于很方便操作当前平台，很方便读取到各种元信息，也能方便修改。<code>Rust</code> 的标准库，其理念不是包罗万象，而是一个精心选择的偏小的功能子集。所以，直接使用 <code>Rust</code> 代码替代脚本，是很有难度的。</p>
+<p>曾经，<code>Java</code> 也有过轰轰烈烈的一段什么都用 <code>Java</code> 写的运动。但是多年下来，<code>Java</code> 的大型项目中，充斥着各种脚本，各种自动化操作工具。可见 <code>Java</code> 没有实现这个 <code>什么都用 Java 写</code> 的目标。践行这个理念最远的，应该是 <code>JavaScript</code>，前端项目中，各种自动化操作都可以用 <code>JavaScript</code> 来封装和管理。</p>
+<p>但是 <code>xtask</code> 本质上就是替代脚本的一个工作流，<code>xtask</code> 可以实施，主要原因是在于 <code>Cargo</code> 生态的支持。借助于 <code>Cargo</code> 生态中提供的 <code>clap</code>、<code>cargo_metadata</code>、<code>sysinfo</code>、<code>octocrab</code>，以及 <code>Cargo 团队</code> 维护各种关于 <code>Cargo</code> 的 <code>crate</code>。这些基础设施，造就了 <code>xtask</code> 可以代替脚本，实现对项目的各种自动化操作的封装和管理。</p>
+<p>可以说，<code>Java</code> 项目中没有能够使用 <code>Java</code> 代码管理项目中的各种自动化操作，最终原因在于 <code>Java</code> 生态中没有提供足够基础设施有关。</p>
+<h2>好处</h2>
+<ol>
+<li>从工程上来说，减少对一个工具的依赖，切实降低了项目的复杂度</li>
+<li>同样，构建项目的开发环境，难度也变小。这样跨平台开发，难度也降低不少</li>
+<li>维护的成本也可以降低，人员不需要掌握多一种工具，才能了解整个项目的构建和部署</li>
+<li>对于项目的准入门槛上来说，只要会项目当前的主要语言，那么就可以轻松上手。这一方面 <code>JS</code> 社区可以说，已经做了好榜样</li>
+</ol>
+<h2>要点</h2>
+<ol>
+<li>
+<p>要增加一个 <code>cargo</code> 的配置，一般是在项目根目录下，创建一个 <code>.cargo</code> 目录，里面放置 <code>config.toml</code></p>
+<p><code>.cargo/config.toml</code>：</p>
+<pre><code>[alias]
+xtask = "run -q --manifest-path ./xtask/Cargo.toml --"
+</code></pre>
+</li>
+<li>
+<p>使用 <code>Cargo Worksapce</code> 功能，创建一个 <code>xtask</code> 子 <code>crate</code></p>
+<pre><code>[workspace]
+resolver = "3"
+members = ["xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+</code></pre>
+</li>
+<li>
+<p>在 <code>xtask</code> 中编写各种自动化操作</p>
+<pre><code>[package]
+name = "xtask"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+# 可以避免将这个 crate 发布到 crates.io 中
+publish = false
+
+[dependencies]
+
+# 可以消除 src 目录，减少目录嵌套
+[[bin]]
+name = "xtask"
+path = "main.rs"
+</code></pre>
+</li>
+</ol>
+<h2>资源</h2>
+<ul>
+<li>
+<p><a href="https://github.com/matklad/cargo-xtask">xtask</a></p>
+</li>
+<li>
+<p><a href="https://github.com/ixmoyren/my-xtask-template">这是一个使用 cargo generate 构建的包含 xtask 的项目模板</a></p>
+</li>
+<li>
+<p><a href="https://github.com/miyayaLora/sqlite-plugin-demo">一个 xtask 实践的示例项目</a></p>
+</li>
+</ul>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-17T12:33:56.163Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Rust 中组织 Tonic 项目的一种方式]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/rust-%E4%B8%AD%E7%BB%84%E7%BB%87-tonic-%E9%A1%B9%E7%9B%AE%E7%9A%84%E4%B8%80%E7%A7%8D%E6%96%B9%E5%BC%8F/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/rust-%E4%B8%AD%E7%BB%84%E7%BB%87-tonic-%E9%A1%B9%E7%9B%AE%E7%9A%84%E4%B8%80%E7%A7%8D%E6%96%B9%E5%BC%8F/"/>
+        <updated>2025-11-17T09:08:52.249Z</updated>
+        <summary type="html"><![CDATA[管理 Tonic 项目的各个模块，方便代码生成，也对集成开发环境友好]]></summary>
+        <content type="html"><![CDATA[<p><code>Tonic</code> 目前是 <code>Rust</code> 社区中最为成熟的 <code>GRPC</code> 实现，当然和谷歌的 <code>grpc</code> 功能上还是有一些差距。现在谷歌的开发者正在和 <code>Tonic</code> 社区的开发者合作，旨在将 <code>Tonic</code> 发展成完整的 <code>Rust</code> 版本的 <code>GRPC</code>，估计新版本的 <code>Tonic</code> 会以 <code>grpc</code> 这个名称发布。</p>
+<p><code>Tonic</code> 项目依赖 <code>Protobuf</code>，通常情况下编写一个 <code>build.rs</code> 用于在编译期生成相关代码，而后使用 <code>tonic::include_proto</code> 宏将生成的代码引入项目中。这种方式有一个风险，就是如果 IDE 不支持解析 <code>tonic::include_proto</code> 这个宏，那么就会导致 IDE 的静态分析和代码提示失效，导致开发体验不好。</p>
+<p>如果将 <code>proto</code> 文件提前编译，将生成的代码放入代码仓库中并且跟踪其变化。这种方式也有一个风险，那就是编译产物和 <code>proto</code> 文件容易出现不一致的情况，而且很容易出现冲突，徒增工作量。正常情况下，一般是将 <code>proto</code> 文件放入代码仓库中，忽略编译产物。</p>
+<p>所以，需要一种相对良好的方式，来组织 <code>Tonic</code> 项目，即能很好管理 <code>proto</code> 文件，也能让 IDE 及时读取和分析 <code>protobuf</code> 生成的代码。</p>
+<hr />
+<h2>前置</h2>
+<ol>
+<li><code>Rust</code> 官方推荐使用 <code>Cargo</code> 来管理项目依赖和项目构建。所以这个笔记中的项目模板，都是在 <code>Cargo</code> 上构建</li>
+<li><code>Cargo</code> 支持 <code>Workspace</code> 和 <code>SubCrate</code>，支持在项目根目录下创建多个子 <code>crate</code>，也支持在项目根目录下的 <code>Cargo.toml</code> 中管理相同的元信息和依赖</li>
+<li><code>Cargo</code> 支持编译脚本，即使用 <code>build.rs</code> 来做一些编译期操作</li>
+</ol>
+<h2>项目组织</h2>
+<p>对于所有的 <code>proto</code> 来说，最好将其放在单独子 <code>crate</code> 中，生成代码也是放在这个 <code>crate</code> 中。需要使用 <code>proto</code> 的模块，则在自己的 <code>Cargo.toml</code> 将这个 <code>crate</code> 作为依赖引入。</p>
+<ol>
+<li>
+<p>创建一个名为 <code>protos</code> 子 crate，在项目根目录下的 <code>Cargo.toml</code> 中 <code>workspace</code> 项中添加 <code>resolver = "3"</code> （如果是 Rust 2021 edition，那么 resolver 应该指定 2)</p>
+</li>
+<li>
+<p>项目根目录中的 Cargo.toml 中创建 <code>workspace.dependencies</code> 项，添加 <code>prost</code>、<code>tonic</code>、<code>tonic-prost</code> (0.14 版本之后的 tonic 需要引入这个)</p>
+<pre><code>[workspace]
+# protos 这个 crate 如果不是放在 crates/ 下，需要在 members 中指定它的位置，不然 Cargo 无法接写
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+prost = "0.14.1"
+tonic = "0.14.2"
+tonic-prost = "0.14.2"
+</code></pre>
+</li>
+<li>
+<p>项目根目录的模块或者其他子模块按需要引入 <code>protos</code>、<code>prost</code>、<code>tonic</code>、<code>tonic-prost</code> 依赖</p>
+<pre><code>[dependencies]
+protos = { path = "crates/protos" }
+prost = { workspace = true }
+tonic = { workspace = true }
+tonic-prost = { workspace = true }
+</code></pre>
+</li>
+<li>
+<p><code>protos</code> 引入 <code>prost</code>、<code>tonic</code>、<code>tonic-prost</code> 依赖，并且添加 build-dependencies 依赖 <code>tonic-prost-build</code>（如果是 0.13 版本的 Tonic 那么应该引入 <code>tonic-build</code>）。如果不想依赖 <code>protoc</code>，可以使用 <code>protox</code> 来替代 <code>protoc</code>。</p>
+<pre><code>[dependencies]
+protos = { path = "crates/protos" }
+prost = { workspace = true }
+tonic = { workspace = true }
+tonic-prost = { workspace = true }
+
+[build-dependencies]
+protox = "0.9.0"
+tonic-prost-build = "0.14.2"
+</code></pre>
+</li>
+<li>
+<p>在 <code>protos</code> 下，创建一个 src 同级的 proto 目录，用来存放全部的 proto 文件</p>
+</li>
+<li>
+<p>在 protos 下的 src 中创建 lib.rs，并且创建一个 pb 模块，里面提供 mod.rs（使用 mod 将全部的 proto 文件都提供进来），并且使用 use 将 pb 模块中的全部导出</p>
+<p>对应的 <code>lib.rs</code> 文件：</p>
+<pre><code>pub mod pb;
+</code></pre>
+<p>对应的 <code>pb/mod.rs</code> 文件：</p>
+<pre><code>mod hello_world;
+
+pub use hello_world::*;
+</code></pre>
+</li>
+<li>
+<p>在 <code>protos</code> 中，创建 build.rs，提供构建脚本，默认情况下 <code>prost</code> 是需要 <code>protoc</code> 来对 proto 文件编译成 AST 的。对此, 不想使用 <code>protoc</code>，可以使用 <code>protox</code> 来编译 proto 文件</p>
+<p>使用 <code>protoc</code> 的 <code>build.rs</code> 文件：</p>
+<pre><code>// 使用 protoc 处理 proto，环境中需要提前安装号 protoc
+fn main() {
+  // 监听文件，如果有变化，则运行 build.rs
+  println!("cargo:rerun-if-changed=proto");
+  println!("cargo:rerun-if-changed=build.rs");
+
+  // 0.13 版本以及之前的版本，应该使用 tonic_build
+  tonic_prost_build::configure()
+    .out_dir("src/pb")
+    .compile(&amp;["proto/hello.proto"], &amp;["./"])
+    .unwrap();
+}
+</code></pre>
+<p>使用 <code>protox</code> 的 <code>build.rs</code> 文件：</p>
+<pre><code>// 使用 protox 处理 proto，需要在 build-dependencies 中添加 protox 依赖
+use protox::prost::Message;
+use std::{fs::File, io::Write, path::PathBuf};
+
+fn main() {
+  println!("cargo:rerun-if-changed=build.rs");
+  println!("cargo:rerun-if-changed=protos/hello_.proto");
+  let file_descriptor = protox::Compiler::new(["protos"])
+    .unwrap()
+    .include_imports(true)
+    .include_source_info(true)
+    .open_file(PathBuf::from("protos/hello.proto"))
+    .unwrap()
+    .file_descriptor_set();
+  let out = PathBuf::from("src/hello");
+
+  // 将 file_descriptor 输出到文件中，这个文件用于 grpc 反射
+  let descriptor_file = out.join("descriptors.bin");
+  let mut descriptor_file = File::create(descriptor_file).unwrap();
+  let descriptor_encode = file_descriptor.encode_to_vec();
+  descriptor_file.write_all(&amp;descriptor_encode).unwrap();
+
+  // 0.13 版本以及之前的版本，应该使用 tonic_build
+  tonic_prost_build::configure()
+    .out_dir(out)
+    .compile_fds(file_descriptor)
+    .unwrap();
+}
+</code></pre>
+</li>
+</ol>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-17T09:08:52.249Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[不同编程语言的体验]]></title>
+        <id>https://ixmoyren.github.io/posts/columns/%E4%B8%8D%E5%90%8C%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E7%9A%84%E4%BD%93%E9%AA%8C/</id>
+        <link href="https://ixmoyren.github.io/posts/columns/%E4%B8%8D%E5%90%8C%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E7%9A%84%E4%BD%93%E9%AA%8C/"/>
+        <updated>2025-11-16T15:45:37.511Z</updated>
+        <summary type="html"><![CDATA[对于编程语言，总会有喜欢的，总会有不喜欢的，也总会有无感的]]></summary>
+        <content type="html"><![CDATA[<p>每一种编程语言从设计到实现，无不体现设计者对计算模型的抽象和解题方法的取舍，简而言之即范式。</p>
+<p>不得不说，不同语言在处理某一类问题上，迭代到某个版本，都可能采用相似的思路，但还能保持自己特有的理念。</p>
+<p>在当下的技术环境，我不喜欢简单地将某种编程语言归结为某种编程范式，比如，提及 C 语言，印象里面就是面向过程式编程，Java 则联想到面向对象式编程。 也许，在语言的初创时期，借助其特性，可以简单地将其分划特定的阵营。</p>
+<p>但是，我们面对越来越复杂的场景，单一范式已经无法满足我们对语言的需求，愈来愈多的编程语言开始支持多范式编程。</p>
+<p>当然，对于 <code>C++</code> 而言，特性丰富到让人眼花缭乱的地步。对于软件工程上的许多问题，你都可以在 <code>C++</code> 里面找到最佳的范式来求解。</p>
+<p>对于我，<code>C++</code> 出现在我的编程生涯中的时机，并不是很好。它是我接触的第二门语言，懵懂之中，它给我的体验并不好，没有解决我当时面临的认知问题，面向对象和面向过程的差异。 而 <code>Java</code> 以相对简单的特性，让我花了一些精力来学习它。本想能够深切体验面向对象的精妙，但是 <code>Java</code> 也没有解答我的疑惑，只是人云亦云，我也会面向对象罢了。</p>
+<p>在熟悉 <code>Java</code> 之后，我用这门语言完成了一个毕业设计，也找到一份用 <code>Java</code> 来做软件开发的工作。使用 <code>Java</code> 越久，对 <code>Java</code> 了解越深，对 <code>Java</code> 的好感也就越低。但是总的来说，我对于 <code>Java</code> 并不讨厌，同样也不喜欢。
+<code>Java</code> 提供的抽象层次、标准库、工具以及一些动态语言特性，还有那令人惊叹的生态，能够很好解决工作中遇到的问题。却没有让我体验那种编程的热情，应说 <code>Java</code> 有些无聊。</p>
+<p>在工作中接触了一些脚本语言 <code>bash shell</code> 和动态语言 <code>python</code>，没有类型标注，体验真的令人难受。即便 <code>python</code> 新版本补齐了类型标注，但是要让这个特性成为社区共识，道长且阻呀。不得不说，没有鲜明准确的类型，阅读代码的时候，总不踏实。类型其实一直都在，只是隐式的约定，还是显式的契约罢了。</p>
+<p>至于 <code>C</code> 语言，我的记忆只有声明、赋值、判断、循环、跳转。不得不说没有学到位，我还未体会到 <code>C</code> 语言中操作内存的快感和指针带来的抽象自由。</p>
+<p>想要体验不同的范式在大脑的思维中的碰撞，我最后选择了 <code>Rust</code>，没有继续研究 <code>Scala</code>。让我作出这样的选择，原因当然很多，渴望一种有很小的运行时的语言，渴望易用的 <code>FFI</code> 等等。 当初想学习 <code>Scala</code>，是想看看 <code>JVM</code> 这个平台上其他的语言是怎样的风采。但是后面发现 <code>Scala</code> 受制于 <code>JVM</code> 太多，可以说 <code>Scala</code> 成也 <code>JVM</code>，受制也 <code>JVM</code></p>
+<p>很小的运行时，意味打包相对容易，分发也轻松不少。<code>Java</code> 的分发从来都不是一件轻松愉快的事情。</p>
+<p><code>GO</code> 总有一些不怎么优雅的地方，基本上 <code>GO</code> 让我莫名烦躁</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-15T16:14:01.807Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[一次普通的出行]]></title>
+        <id>https://ixmoyren.github.io/posts/essays/%E4%B8%80%E6%AC%A1%E6%99%AE%E9%80%9A%E7%9A%84%E5%87%BA%E8%A1%8C/</id>
+        <link href="https://ixmoyren.github.io/posts/essays/%E4%B8%80%E6%AC%A1%E6%99%AE%E9%80%9A%E7%9A%84%E5%87%BA%E8%A1%8C/"/>
+        <updated>2025-11-14T22:26:30.308Z</updated>
+        <summary type="html"><![CDATA[我还是觉得，西湖与烟火，游离且疏离，而相依又相偎，始终没有清晰的界线]]></summary>
+        <content type="html"><![CDATA[<p>来杭州好几年了，去西湖却只有一次，还是刚到杭州的时候，和几个人匆匆忙忙走了一圈。那天的天色灰暗，本来还有些热，临近傍晚，却吹起很舒服的风。逛西湖，只是一个噱头，重要的是谈话间的试探和礼尚往来。从龙翔桥那里出来，逛了一圈断桥，后面就是吃饭聊天。西湖，应该是每个来杭州的人，都会去看看的地方。大多数情况，去过一次之后，西湖也就祛魅了，就是一个普通的湖，几条仿古的商业街，再者几段传说。</p>
+<p>即便，后来有空闲时间，提及去逛一下西湖，似乎都被拒绝了。我也没有很强烈念头，毕竟西湖也只是一个打发无聊时间的地点。更多时候，宅在家里，比去西湖，更具有性价比呢。</p>
+<p>我总共去过多少次西湖？细细想起来，次数不多，估计就四五次。除最近这一次，之前去西湖的时候，都是一个人，而且都是在假期。我第一次来杭州，是在 14 年准备上大学那会。当时我父亲在杭州打工，不容易请假，而我的大学也并不在杭州。为此父亲和我敲定一个方案，就是我人先到杭州，而后我父亲和我一同去大学报道。离开学报道还有几天，我独自坐快车硬卧到杭州。母亲和大姑丈一起送我到车站，那趟车是在凌晨四五点中发出。母亲在车站和我聊天，姑丈则是在车上补觉。我还记得，我铺位正对一个也是去大学报道的同届生。我很自然和他聊天，可惜聊的内容已经想不起来了。依稀记得他要去大连海事大学报道，这趟车终到上海，他还要在上海转车。</p>
+<p>到杭州后，我父亲并没有空闲，依旧忙于工作。我一个人在出租屋里面待着无聊，手机也没有什么流量，索性一个人在杭州逛逛。于是我一个人去看了西湖，期间没有什么欣喜，只是沉浸在一个人的世界，匆忙地走，匆忙地看，闪避着人群，也没有拍任何照片。那天天气凉爽，不热也不下雨，适合游荡。</p>
+<p>后来，大二秋季期那年的国庆节和大二春季期那年的劳动节，我也都到杭州来看我父亲，也顺带逛了西湖。依旧没有什么欣喜，但是多了一些对于前途的茫然。那年劳动节，我还特意逛浙大的几个校区。其中有一个校区，名字我倒想不起来了，依着一座山。我来了兴趣，势必要爬上这座山，当时爬山的人还不少，多是成群结伴的，少有看到一个人的。我还听说，从这个山头，只要再翻几个山头就可以到灵隐寺。我担心一个人翻山越岭容易出事，就把去灵隐寺的念头就放下了。那天其实还下着雨，我在山上眺望远处朦胧的西湖。青黛的山峦，倾泻的雨幕，喧嚣的湖面，寥寥几笔，这卷山水，似乎安宁又疏远。记忆中这一幕除去西湖，恍如是在家乡，恍如了在家乡的雨季，恍如在眺望晴后的西山。从山上下来后，我没有回到住所，而是待在校园的亭子里面，听雨听风，直到天色渐暗。</p>
+<p>第二天，天气晴朗，至于怎么逛的西湖，我没有什么印象了，似乎都是断桥开始，断桥结束。这样的路线，单调而且千篇一律。</p>
+<p>一个人待在家里闷得慌，又不想做事。跟天强聊了一会后，他催促我出家门。于是乎难得一个人，在星期五的下午，决定去逛了一圈西湖。本来，我还以为天气不好，应该灰朦而阴冷。但走出小区到大道上，就碰上微微暖和的阳光，还捎带些明媚。可是，抬头望向远处，收入眼帘的始终是灰暗的天色。我才来到这边，并不是很熟，出行照着导航，准备从黄龙那里进入西湖。</p>
+<p>到了黄龙之后，我便停了导航，不想照着既定的路线走。一个人，漫无目的，随心所欲，才舒服。路上时不时有些零星行人，而黄龙也在施工装修。只能说这里不是一个好选择。直到有一处小径，抬头看不到尽头。看样子是上山的路，我就来了兴致，要去看看。天色逐渐暗下来，似乎傍晚就要来了。周边都是一根根耸直的竹子，台阶上并没有太多青苔。而路灯杆上，还贴心给了坐标和求助方式。这条山路不陡，但是还没有爬几步，就开始出汗。我穿了一件卫衣，里面是一件 T 恤，脱下卫衣还会觉得冷，便强忍着汗将衣服贴紧皮肤。</p>
+<p>走着走着，竟然遇到一处洞穴，里面是几个塑像，有三清，也有菩萨。我带着耳机听歌，不是很想中断这个体验，就没有参拜这些塑像，草草看了一圈完事。而洞穴的一旁，有一口井，就是不知道是活水还是死水。墙壁上还有不许玩水的标语，假如现在是夏天，我估计会忍不住去玩一下水。从洞穴出来后，我就开始下山，本来没有什么欲望一定要登顶。也跟我现在体力不支有关，倒是担心，如果自己不小心踩空滚下去，不知道是重伤还是怎么的。</p>
+<p>下山时有那么一瞬间，让我联想起，当年下岳麓山那个感觉。就是人这两次的心境莫名地相像。而爬岳麓山那次，有老周陪我，而这次爬这个我想不起名字的山，却只有是我一个人。等小心下了最陡的坡，抬头望去，看到的是西湖大桥的两个白色高耸的桥墩。而岳麓山下去的时候，也有一个很陡的坡，下去后看到的却是岳麓书院。我不禁感慨，即便看到的景象不一样，但心境越来越像。自己终究还是那个自己，不知道这次是不是折返回来了呢。</p>
+<p>下山后我却迷路了，到了住宅小区，也不确定是不是在西湖附近。当时还在想这次出行是不是无缘西湖了呢。可最后，我还是走到了西湖边上。具体的方位和路线，我说不清，都是凭感觉走的。只是在这个时间，西湖的人不多。我当时还有一丝丝想，要不要搬到这附近来住。但一想到西湖的湿润，我还是有些打住了这个心思。去到在湖边，走上小桥，忍不住看了下清澈的水面。很多小鱼在游弋。那一圈圈涟漪，仿佛在诉说欣喜和轻松，在这一方小天地里，空荡而清洌。</p>
+<p>我沿着湖边小道走了很久，遇到的人稍微多一些。后来我才知道，走的地方叫苏堤。时间也确实到了傍晚，太阳也早早不见了踪影。徒然留下一片橘黄的光景，映衬着远处连绵的青色的山。湖边的堤坝边，冷不防现出几棵彻底躺倒的树，不免会心一笑。湖面也不算平静，水波荡漾。望向东边，那缥缈的白色烟雾下飘荡着不少的游船，船上盏盏青色小灯，像是在上下招手。夜色还没有彻底浸润散开，远远那商业街的火气，撑起点点黄晕，仿佛耳边传来了各种喧嚣，肚子忽然不争气饿起来了。</p>
+<p>一个人独行的时候，我才体会到西湖的好。也许，西湖就是在一次次疏离一次次失意中，刺穿朦胧的光影，掳走你的絮絮叨叨，荡涤温柔的歌声，凝望游弋在人群中的你。我还是觉得，西湖与烟火，游离且疏离，而相依又相偎，始终没有清晰的界线。所以，西湖一面庸俗无趣，一面却又茕茕孑立。</p>
+<p>最后，得意的时候，又或是天气美妙的时候，还是不去西湖为好。</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-14T22:26:30.308Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[我选择 Rust 的契机]]></title>
+        <id>https://ixmoyren.github.io/posts/columns/%E6%88%91%E9%80%89%E6%8B%A9-rust-%E7%9A%84%E5%A5%91%E6%9C%BA/</id>
+        <link href="https://ixmoyren.github.io/posts/columns/%E6%88%91%E9%80%89%E6%8B%A9-rust-%E7%9A%84%E5%A5%91%E6%9C%BA/"/>
+        <updated>2025-11-16T15:50:37.511Z</updated>
+        <summary type="html"><![CDATA[喜欢一门编程语言，也许是某一个设计，深刻触动了你的思虑]]></summary>
+        <content type="html"><![CDATA[<p>选择一门新的编程语言来编码，这契机会多种多样，但是喜欢并且持续使用一门编程语言，应该是深思熟虑的。</p>
+<p>我在大学期间主要学习过 <code>C</code>、<code>8086 汇编</code>、<code>C++</code> 和 <code>Java</code> 这几个语言。在做毕业设计的时候，还稍微学习了一下前端三剑客（<code>HTML</code>、<code>CSS</code>、<code>JavaScript</code>），没有太过深入。工作后，我主要从事后端开发，<code>Java</code> 就成了主力语言。<code>Java</code> 在国内的就业市场上，无疑岗位很多，对于一个刚出大学的菜鸟工程师来说，它无疑是一个不错的选择。对于 <code>Java</code>，我最满足的无疑是它的生态和 <code>JVM</code>。在软件开发的各个领域，你几乎都可以不费力地找到 <code>Java</code> 的解决方案。即便你觉得
+<code>Java</code> 的语法不够新颖，不够简洁，那 <code>JVM</code> 上众多的方言，总有一款可以满足你的。那会，我还额外关注 <code>Scala</code>，想着通过学习这门语言，来了解不同的编程思想。总的来所说，<code>Java</code> 是一个不错的选择。</p>
+<p>但是，工作中的一些经历，让我觉察到 <code>Java</code> 的一些不足，这让我开始把目光放到 <code>JVM</code> 之外的编程语言。<code>Java</code> 的成功，<code>JVM</code> 无疑是大功臣，尤其是 <code>HotSpot</code>。<code>HotSpot</code> 优秀的内存管理，让开发者可以放心使用内存，而无须担心 <code>Memory Safe</code>。我当时的工作，主要是用 <code>Java</code> 来做语音处理系统，涉及的功能有提取声纹，语音转写，语音识别等等。当然这些语音处理的能力并不是通过原生 <code>Java</code> 代码提供的，而是 <code>C++</code> 代码提供。我们的系统，通过 <code>JNI</code> 调用到 <code>C++</code> 编译成的 <code>.so</code>。这个系统还有一个比较痛苦的开发点，就是语音的预处理，需要对一些语音的格式进行转换等等。我们依赖于
+<code>ffmpeg</code> 提供的音频处理能力，但是 <code>Java</code> 中并没有一个很好封装 <code>ffmpeg</code> 的库。还在维护的是一个通过命令行调用 <code>ffmpeg</code> 的一个简单库。这就要求还要额外处理 <code>ffmpeg</code> 的安装工作。所幸的是，我们的项目是软硬件一体，这个 <code>ffmpeg</code> 的安装工作最后是委托给了实施那边。</p>
+<p>最让我惊讶的是，为我们提供语音处理的 <code>Java Wrapper</code> 竟然是一个单独的团队负责的。我还以为是 <code>C++</code> 工程师们在维护自己的模块的时候，顺手提供了 <code>Java</code> 的 <code>Wrapper</code>。我当时了解了一下 <code>JNI</code> 这个关键但又不起眼的技术，最大的感触就是陈旧和不思进取。最困难的应该是，如何正确处理这个两种语言之间的内存交互。<code>JVM</code> 很方便，但是在 <code>JNI</code> 中 <code>JVM</code> 就是最大的敌人。</p>
+<p>计算机世界，少不了 <code>C/C++</code>。它们提供了基础且关键的能力（音视频、密码学、虚拟化等，甚至 AI），所以说与 <code>C/C++</code> 交互，应该是这些流行的高级语言（<code>Java/Python/Go/JavaScript</code>）一个应该重视的课题。从我的经历来说，为了 <code>Java</code> 与 <code>C/C++</code> 交互需要一个独立团队来保障，<code>Java</code> 在这方面的能力是严重不足的。</p>
+<p>为此，我在想存不存在一种和 <code>C/C++</code> 互操作很方便的语言。互操作，举例来说 <code>Java</code> 可以调用 <code>C/C++</code> 写的库，而 <code>C/C++</code> 也可以调用 <code>Java</code> 的库，而实际上 <code>C/C++</code> 调用 <code>Java</code> 的库是很困难的。现实就是，不存在这样一门语言可以顺利和 <code>C/C++</code> 互操作，原因在于 <code>C++</code> 的复杂度超乎想象。但是有一个退而求其次的方法，<code>C++</code> 以 <code>C</code> ABI 方式编译，提供 <code>C</code> 风格的头文件。与 <code>C</code> 互操作方便的语言，那就有可以选择的了。我说不清楚有多少种，但现在能够被主流接受并经过市场检验的编程语言就是 <code>Rust</code>。</p>
+<p>互操作，很重要的一点就是，两种语言对内存处理上是兼容的，至少是不会冲突的。<code>Rust</code> 的内存管理，是很值得说到的，因为它没有使用 <code>GC</code>，而是借助特定规则和编译器的静态检测，实现 <code>Memory Safe</code>。可以说 <code>Rust</code> 内存管理方式，很好处理 <code>C</code> 库申请内存，而 <code>C</code> 调用 <code>Rust</code> 库，也不会存在像 <code>GC</code> 一样的巨大屏障。更关键的是，<code>Rust</code> 官方提供了好些重要的工具来帮助你实现和 <code>C</code> 的互操作，比如 <code>bindgen</code>、<code>cc</code>、<code>cmake</code>、<code>cbindgen</code> 等。</p>
+<p>所以，和 <code>C/C++</code> 互操作就是我选择 <code>Rust</code> 的契机。这让我有机会使用 <code>C/C++</code> 世界的巨大财富，甚至于现在流行的大模型。至于我越来越喜欢 <code>Rust</code>，当然 <code>Rust</code> 更多的特性满足了我，例如极小的运行时、模式匹配、<code>Trait</code> 统一静态派发和动态派发、编译期运算、模块管理、<code>Cargo</code> 以及 <code>Cargo</code> 生态等等</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-11-13T11:16:37.511Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[在梦中休憩]]></title>
+        <id>https://ixmoyren.github.io/posts/poems/%E5%9C%A8%E6%A2%A6%E4%B8%AD%E4%BC%91%E6%86%A9/</id>
+        <link href="https://ixmoyren.github.io/posts/poems/%E5%9C%A8%E6%A2%A6%E4%B8%AD%E4%BC%91%E6%86%A9/"/>
+        <updated>2025-10-21T13:13:54.643Z</updated>
+        <summary type="html"><![CDATA[一个人在列车上，透过车窗，尽是灰暗的天色，似乎要下雨]]></summary>
+        <content type="html"><![CDATA[<p>梦被扭成温暖的眠床</p>
+<p>无人入睡</p>
+<p>云被卷成蓬松的丝绒</p>
+<p>无人沉湎</p>
+<p>钢被锻成黑黢的枝丫</p>
+<p>无人垂怜</p>
+<p>山被织成天青的帷幕</p>
+<p>无人开锣</p>
+<p>车窗外，是一趟有终点的往返，穿过明媚和灰暗的缠绵</p>
+<p>簇簇红瓦白墙，荒乱的田野上留下一道道压紧的车辙</p>
+<p>铁轨时不时传来一阵颠簸</p>
+<p>也带来了一刹那浮动的想妄</p>
+<p>很想用力拽住，握住，咬住</p>
+<p>但在飘忽飘零中，同刚进摇篮中的婴儿一样，开始神智迷离</p>
+<p>现实与现实，梦境与梦境</p>
+<p>不再泾渭分明</p>
+<p>也不再水乳交融</p>
+<p>那是无言无声的更张</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-10-21T13:13:54.643Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[日常的日常]]></title>
+        <id>https://ixmoyren.github.io/posts/poems/%E6%97%A5%E5%B8%B8%E7%9A%84%E6%97%A5%E5%B8%B8/</id>
+        <link href="https://ixmoyren.github.io/posts/poems/%E6%97%A5%E5%B8%B8%E7%9A%84%E6%97%A5%E5%B8%B8/"/>
+        <updated>2025-11-16T11:16:37.511Z</updated>
+        <summary type="html"><![CDATA[日常呀，在乎的时候，就不是日常了呀]]></summary>
+        <content type="html"><![CDATA[<p>你不能奢求任何事物理所当然地存在</p>
+<p>雕像也不会永远屹立在那里</p>
+<p>流星划过的夜幕，或许没有月亮</p>
+<p>第二天早晨，太阳如期升起</p>
+<p>仿佛世界一切照常，昨日还在，今天也在</p>
+<p>兴许，这就是宇宙展露的一次次微乎其微的任性把戏</p>
+<p>与其说</p>
+<p>生活是由一个个平淡无奇的日常组成</p>
+<p>倒不如说，生活本身就是一个连续不断的奇迹</p>
+<p>不要被寓言里的戏语，给迷住了眼睛</p>
+<p>打开盒子，走去观测</p>
+<p>无论是坍缩，还是退相干</p>
+<p>都应在名为自我的壳中</p>
+<p>恣意妄为吧</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-10-18T13:13:54.643Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Rust 的一些 FFI 知识点]]></title>
+        <id>https://ixmoyren.github.io/posts/notes/rust-%E7%9A%84%E4%B8%80%E4%BA%9B-ffi-%E7%9F%A5%E8%AF%86%E7%82%B9/</id>
+        <link href="https://ixmoyren.github.io/posts/notes/rust-%E7%9A%84%E4%B8%80%E4%BA%9B-ffi-%E7%9F%A5%E8%AF%86%E7%82%B9/"/>
+        <updated>2025-02-25T13:30:45.688Z</updated>
+        <summary type="html"><![CDATA[不怎么常见的知识点，如特定的关键字、裸指针等；还有一些常用的 crate，方便绑定]]></summary>
+        <content type="html"><![CDATA[<h2>语言知识</h2>
+<ol>
+<li>
+<p>Rust 和 C 库的绑定，使用 Rust 语言来编写。Rust ABI 没有稳定，需要依赖 C ABI 和 C 库或者其他语言进行交互</p>
+</li>
+<li>
+<p>从 Rust 处调用 C 的函数，一般需要在 Rust 处定义一个和 C 函数同名的函数，并且使用 <code>extern</code> 来声明外部块 <code>ExternBlock</code>。在
+<code>2024</code> 版本的 Rust 要求 <code>extern</code> 需要标记 <code>unsafe</code></p>
+<pre><code>// 使用 link 这个注解，用于指定，编译时，指定链接到 snappy 这个库
+// 使用 extern 这个关键字，指明将函数以 C ABI 导出
+#[link(name = "snappy")]
+unsafe extern "C" { 
+    // 如果不使用 link_name 来指明 C 函数的名称，那么要求 Rust 函数名称和 C 函数名称一致
+    #[link_name = "c_function_name"]
+    fn name_in_rust();
+}
+</code></pre>
+</li>
+<li>
+<p><code>as _</code> 这个语法糖，告诉编译器在转换类型的时候自动推断实际的类型</p>
+</li>
+<li>
+<p><code>&amp;</code> 这个操作符用于创建一个不可变引用，可以读取数据，但是不能修改数据</p>
+</li>
+<li>
+<p><code>&amp;mut</code> 用于创建一个可变引用，允许读取和修改数据，但是在同一个作用域内，只能有一个可变引用或者多个不可变引用，不允许两个都有</p>
+</li>
+<li>
+<p><code>*const T</code> 和 <code>*mut T</code> 裸指针类型</p>
+</li>
+</ol>
+<ul>
+<li><code>*const T</code> 表示指向不可变数据的指针（通过这个指针，不能修改目标对象的值），一般使用 <code>as_ptr()</code> 获取</li>
+<li><code>*mut T</code> 表示可变数据的指针（通过这个指针，可以修改目标对象的值），一般获取到 <code>as_mut_ptr()</code> 转换，也可以通过
+<code>*const T</code> 进行转换<pre><code>// 获取不可变指针
+let vec = [1, 2, 3, 4];
+let ptr = vec.as_ptr();
+// 获取可变指针，需要将指针指向的数据标记为可变，即需要使用 `let mut` 绑定变量
+let mut vec = [1, 2, 3, 4];
+let mut_ptr = vec.as_mut_prt();
+</code></pre>
+</li>
+</ul>
+<ol>
+<li>有些函数要求传入的类型 <code>&amp;‘static str</code>，而在代码中，通常使用 String 类型来接收字符串，一般使用 <code>as_str</code> 方法获取切片，会触发生命周期不够长的问题，导致没有办法通过编译，可以有一些方法来延长生命周期</li>
+</ol>
+<ul>
+<li>使用 <code>String::leak</code>，leak 会让这个内存不被回收，有内存泄露的风险</li>
+<li>使用 <code>Box::leak(s.into_boxed_str())</code>，同上面的方法一样，Box::leak 的内存占用要比 String::leak 要少</li>
+<li>如果可以确保这个变量，后续没有使用，可以使用 <code>unsafe {std::mem::transmute(addr)}</code> 来延长生命周期</li>
+</ul>
+<h2>常见工具</h2>
+<ul>
+<li><a href="https://github.com/rust-lang/rust-bindgen">rust-bindgen</a></li>
+<li><a href="https://github.com/rust-lang/cc-rs">cc-rs</a></li>
+<li><a href="https://github.com/rust-lang/cmake-rs">cmake-rs</a></li>
+<li><a href="https://github.com/rust-lang/libc">libc</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2025-02-25T13:30:45.688Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[如果飞羽撞向青色的水面]]></title>
+        <id>https://ixmoyren.github.io/posts/poems/%E5%A6%82%E6%9E%9C%E9%A3%9E%E7%BE%BD%E6%92%9E%E5%90%91%E9%9D%92%E8%89%B2%E7%9A%84%E6%B0%B4%E9%9D%A2/</id>
+        <link href="https://ixmoyren.github.io/posts/poems/%E5%A6%82%E6%9E%9C%E9%A3%9E%E7%BE%BD%E6%92%9E%E5%90%91%E9%9D%92%E8%89%B2%E7%9A%84%E6%B0%B4%E9%9D%A2/"/>
+        <updated>2023-12-26T11:50:29.257Z</updated>
+        <summary type="html"><![CDATA[突然，一个冬日的午后，恍然如梦]]></summary>
+        <content type="html"><![CDATA[<p>如果飞羽撞向青色的水面</p>
+<p>却翻不起一圈涟漪</p>
+<p>那会不会是这羽毛太过轻盈</p>
+<p>我在纸上画着没有尽头的虚线</p>
+<p>歪歪扭扭的，散乱又潦草</p>
+<p>就像水中那些蠕动的荇菜，在水下用根茎结成迷宫</p>
+<p>倒是困不住摇摆不定的鱼儿</p>
+<p>羽毛被水浸润，即便风起，也不会再飞舞</p>
+<p>鱼儿会不会累了，没有找到合适的出口</p>
+<p>我却停下了手中的笔</p>
+<p>望向桌子的一侧</p>
+<p>好久不见的你正好落座</p>
+<p>向着好久不见的我，轻轻打了一声招呼</p>
+<p>原来，我踌躇了很久</p>
+<p>不知道怎么回应本来好久不见的你</p>
+<p>说说这些年华</p>
+<p>我忽然觉得，你一直都在</p>
+<p>只是我被自己的影子捂住了双眼</p>
+<p>似乎，节气已经过了冬至</p>
+<p>但是一直都没有下雪</p>
+<p>时不时有温朗晴和的明日</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2023-12-26T11:50:29.257Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[换乘站台]]></title>
+        <id>https://ixmoyren.github.io/posts/poems/%E6%8D%A2%E4%B9%98%E7%AB%99%E5%8F%B0/</id>
+        <link href="https://ixmoyren.github.io/posts/poems/%E6%8D%A2%E4%B9%98%E7%AB%99%E5%8F%B0/"/>
+        <updated>2023-11-09T13:13:54.643Z</updated>
+        <summary type="html"><![CDATA[冷雨夜，一个人等着红绿灯，一个人等着回家]]></summary>
+        <content type="html"><![CDATA[<p>晚秋的夜雨，该说如期而至，归途横亘在黄色的路灯光下</p>
+<p>即便空水氤氲，我几乎是不撑伞，眼镜上的水珠模糊了视线</p>
+<p>外套也都被晕湿了，清冽的冷，细絮般的寒</p>
+<p>马路上就算有车驰骋，终究喧嚣也还是被宁静给吞没</p>
+<p>雨该大一些，才有临近初冬的感触</p>
+<p>地铁上，人倒是不少</p>
+<p>末了，要提醒自己，莫要犯迷糊，错过该下车的站点</p>
+<p>同一条线上往返的两趟列车，在这个换乘站点，不期而遇</p>
+<p>争相赶往另一条地铁线的站台的一群陌路人，在狭窄的楼梯上接踵摩肩</p>
+<p>我必须稍稍快一些，才能不被等待淹没</p>
+<p>明明都互不认识，也没有振臂一呼，却步伐整齐划一，匆忙而匆忙</p>
+<p>我该庆幸自己走得稍微快一些，在抢座位的时候，也许能占得一点点先机</p>
+<p>仿佛风闯过了芭蕉，留下婆娑声声，又掀动光影，斑驳又飘忽</p>
+<p>灰暗的小径上，伸出了手，犹豫着要不要向前跨步</p>
+<p>等待樱桃红满枝头，也该想起采一把红豆，做几个精致糕点</p>
+<p>我忽然想起，要金汤光亮，那得用熟南瓜泥作底</p>
+<p>再者，时不时听一下报站的广播，看一下车窗外闪过的广告牌</p>
+<p>还有没有到最后的终点站</p>
+<p>末了，不会犯迷糊，错过归途的终到站</p>
+<p>一个人倒是很容易睡眼惺忪</p>
+<p>兴许，雨开始小起来了呢</p>
+]]></content>
+        <author>
+            <name>ixmoyren</name>
+            <uri>https://ixmoyren.github.io/</uri>
+        </author>
+        <published>2023-11-09T13:13:54.643Z</published>
+    </entry>
+</feed>
