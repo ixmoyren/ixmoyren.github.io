@@ -5,7 +5,7 @@
         <title>清溪奔快</title>
         <link>https://ixmoyren.github.io/</link>
         <description>这里是我写字和记录的小天地，人生逆旅，偶有无常，行者在途！</description>
-        <lastBuildDate>Sat, 05 Dec 2026 16:42:57 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 06 Dec 2026 08:46:10 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Astro-Theme-Retypeset with Feed for Node.js</generator>
         <language>zh</language>
@@ -17,14 +17,24 @@
             <guid isPermaLink="false">https://ixmoyren.github.io/posts/columns/%E5%BD%93%E6%88%91%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA-agent-%E7%9A%84%E6%97%B6%E5%80%99%E5%9C%A8%E6%9E%84%E5%BB%BA%E4%BB%80%E4%B9%88/</guid>
             <pubDate>Sat, 05 Dec 2026 13:22:48 GMT</pubDate>
             <description><![CDATA[我所认为的 Agent 应该是一种基础设施；我所认为的 Agent 能随着大模型自我改进时也能自我改进；我所认为的 Agent 应该是大模型自我改进的起点]]></description>
-            <content:encoded><![CDATA[<p>当下，Agent 已经没有什么秘密可言，市面上也有很丰富的成熟的选择。就我个人而言，作为主力工具用过 <code>Claude Code</code>、<code>Codex</code>、<code>DeepSeek Harness</code>、<code>Pi Agent</code>，短暂用过 <code>Kilo</code>，并且都是选择 <code>DeepSeek</code> 系列的大模型。从体感上面来说，我更加喜欢 TUI 形态的 Agent，像 <code>DeepSeek Harness</code> 主打 Web 形态的 Agent 用得不是很习惯。我主要利用 Agent 来完成编程，而且主要是 Rust 相关的项目。对于我来说 <code>Codex</code> 是最为舒服的一个 Agent。在大模型的编程能力越来越强的情况下，Agent 之间的差异也越来越小。可以说，即便是 Web 形态的 <code>DeepSeek Harness</code>，编程的舒适程度也不在话下。</p>
-<p>我使用 Agent 的方式很简单，基本上就是以对话来落实自己的想法，复杂的需求则是先让 Agent 规划一轮后再执行。Skill、Plugin、工作流这些，我基本上没有使用。大模型在编程的能力，尤其是 Rust 工程来说，我觉得不需要设置什么复杂的工作流和记忆工具。理由有两个，第一，Rust 的语言特性（强类型、强约束、显示标注、静态分发等）可以说使得 Rust 代码非常好得诠释了 "代码即文档" ；第二，Rust 开发团队将一系列的工程理念和最佳实践融入到工具链的设计、实现和分发，进而形成了强而有力的共识。</p>
-<p>对于我来说，写 Rust 用任何的 Agent 其实差异不会太大，选择一个自己喜欢的 Agent 来用即可。那为什么要自己从零开始构建一个 Agent 呢？或者说，现在在从零开始构建一个 Agent 有没有意义？我的答案是有的，或者说，我心目中的 Agent 是什么？</p>
-<p><code>Claude Code</code> 倡导的 Skill 和 MCP、<code>Codex</code> 倡导的沙箱设计、Pi Agent<code> 倡导的插件体系，</code>DeepSeek Harness` 倡导的 Agent 自身可重构，这些理念无疑将 Agent 形态不断提升。对于我来说，还缺一个让我心动的理念。那就是 Agent 组件化。Agent 不单单是一个应用，同样的 Agent 可以是其他应用的一部分。Agent 可以以 TUI 或者 GUI 的形式运行在客户端，可以以网关或者 API Hub 的形式运行在服务端。Agent 要成为大模型接入各种应用的前沿，也是大模型自我迭代的起点。</p>
+            <content:encoded><![CDATA[<h3>起因</h3>
+<p>当下，Agent 已经没有什么秘密可言，市面上也有很丰富的成熟的选择。就我个人而言，作为主力工具用过 <code>Claude Code</code>、<code>Codex</code>、<code>DeepSeek Harness</code>、<code>Pi Agent</code>，短暂用过 <code>Kilo</code>，并且都是选择 <code>DeepSeek</code> 系列的大模型。从体感上面来说，我更加喜欢 TUI 形态的 Agent，像 <code>DeepSeek Harness</code> 主打 Web 形态的 Agent 用得不是很习惯。我主要利用 Agent 来完成编程，而且主要是 Rust 相关的项目。对于我来说 <code>Codex</code> 是最为舒服的一个 Agent。在大模型的编程能力越来越强的情况下，Agent 之间的差异也越来越小。可以说，即便是 Web 形态的 <code>DeepSeek Harness</code>，完成任务的舒适程度也不在话下。</p>
+<p>我使用 Agent 的方式很简单，基本上就是以对话来落实自己的想法，复杂的需求则是先让 Agent 规划一轮后再执行。基本上没有使用到 Skill、Plugin、工作流这些。大模型在编程的能力，尤其是 Rust 项目，从我的体验来说，不需要设置什么复杂的工作流和记忆管理。理由有三个，第一，Rust 的语言特性（强类型、强约束、显示标注、静态分发等）可以说使得 Rust 代码非常好得诠释了 "代码即文档" ；第二，Rust 开发团队将一系列的工程理念和最佳实践融入到工具链的设计、实现和分发，进而形成了强而有力的共识；第三，Rust 生态中习惯以源码的形式分发软件，严谨的结构和直接可读的源码，无疑是天然的知识库。</p>
+<p>对于我来说，在大模型相同的情况下，用任何的 Agent写 Rust 差异不会太大，选择一个自己喜欢的 Agent 来用即可。那为什么要自己从零开始构建一个 Agent 呢？其实很简单，就是现有的 Agent 并不能满足我。它们或多或少，都有些不让我满意的地方，难以通过 fork 二次开发的方式来修复。</p>
+<p>那么，现在在从零开始构建一个 Agent 需要哪些关键大的架构？换句话说，我心目中的 Agent 该是什么样子？</p>
+<h3>理念</h3>
+<p><code>Claude Code</code> 倡导的 Skill 和 MCP、<code>Codex</code> 倡导的沙箱设计、Pi Agent<code> 倡导的插件体系，</code>DeepSeek Harness` 倡导的 Agent 自身可重构，这些理念无疑将 Agent 形态不断提升。对于我来说，这些 Agent 还缺一个让我心动的地方。那就是 Agent 组件化，换一种说法就是 Agent 基础组件化。</p>
+<p>Agent 不单单作为一个应用，同样的 Agent 可以是其他应用的一部分。Agent 可以以 TUI 或者 GUI 的形式运行在客户端，可以以网关或者 API Hub 的形式运行在服务端。当一个应用需要大模型的时候，那么 Agent 应该可以即插即用，而不是需要一堆复杂的适配工作。Agent 不能成为性能瓶颈，不管什么时候，Agent 都不应该妥协性能。Agent 应该要成为基础设施的一部分，功能性能都不能有任何妥协。<strong>最终，Agent 要成为大模型接入各种应用的前沿，也是大模型自我迭代的起点</strong>。</p>
+<h3>梳理</h3>
 <p>为了实现 Agent 组件化这个理念，我们需要审视一下现有的 Agent，看看这些 Agent 能不能满足作为一个组件，满足其他的应用的需求。</p>
-<p><code>Cluade Code</code> 和 <code>Codex</code> 太过繁重，核心能力和拓展能力耦合在一起，需要对其架构改造，才能满足裁剪和迭代。<code>Pi Agent</code> 提出插件化，自己只负责核心能力维护，将拓展能力以插件的形式和提供，可轻量可复杂，裁剪方便。<code>DeepSeek Harness</code> 更进一步，连核心能力都是插件，不仅可以裁剪，还能快速迭代，可以轻而易举替换任何一个能力的实现。</p>
-<p>大模型在追求自我迭代，Agent 也应该追求自我迭代。这就引出了一个 Agent 的遐想，Agent 的插件能不能在运行时由模型生成？当一个 Agent 运行在一个有限的环境，当前的工具和插件无法满足当前的任务时，大模型根据环境提示生成一个插件，Agent 加载和运行这个插件，最后完成任务。Agent 应当成为一个可编程的环境，它最终是大模型的手脚，因为知识就在大模型里面。</p>
-<p>一个已有或者说已存在的应用，接入大模型的时候，从一开始可能就是对话框，解析大模型返回的数据，然后是稍微复杂一点的需求，可能要调用已有工具，来为对话提供上下文等等。你会发现，为一个已有或者说已存在的应用接入大模型，就是将这个应用 Agent 化。Agent 已经很成熟了，为什么还重复实现一个 Agent 呢？因为现有的 Agent 并不是以一个基础设施的方向来建设的，现有的 Agent 是一种新的应用，它们难以成为其他应用的一部分。比如说，<code>DeepSeek Harness</code> 和 <code>Pi Agent</code> 很优秀，但是它们用 <code>Typescript</code> 实现的，我没有办法将它们作为一个库用在其他非 <code>Typescript</code> 应用中。这是一种怯弱，这是一种和大模型叙事相悖的行径。因为构建这些应用的开发者熟悉 <code>Typescript</code>，他们不相信大模型可以产出更加合理的代码，从而选择了 <code>Typescript</code>。或者说，不应该如此偏激，换个思路来看，这里就是工程规律在制约大模型。代码变得廉价，但是工程却依旧昂贵！规模永远是工程的敌人！</p>
+<p><code>Cluade Code</code> 和 <code>Codex</code> 太过繁重，核心能力和拓展能力耦合在一起，需要对其架构改造，才能满足裁剪和迭代。<code>Pi Agent</code> 提出插件化，自己只负责核心能力维护，将拓展能力以插件的形式和提供，可轻量可复杂，裁剪方便。<code>DeepSeek Harness</code> 更进一步，连核心能力都是插件，不仅可以裁剪，还能快速迭代，可以轻而易举替换任何一个能力的实现。但是，它们都很自我，并不考虑成为其他应用的一部分。微软的 <code>Copilot Runtime</code> 作为微软众多产品接入大模型能力的 Agent 底座，在用 Rust 重写核心前，通过进程间通信、Nodejs、 <code>JSON-RPC</code> 这三板斧。复杂，而且不优雅；将就，害怕出错。</p>
+<h3>设想</h3>
+<p><strong>大模型在追求自我迭代，Agent 也应该追求自我迭代。</strong></p>
+<p>这就引出了一个 Agent 的遐想，Agent 的插件能不能在运行时由模型生成？当一个 Agent 运行在一个有限的环境，当前的工具和插件无法满足当前的任务时，大模型根据环境提示生成一个插件，Agent 加载和运行这个插件，最后完成任务。Agent 应当成为一个可编程的环境，它最终是大模型的手脚，因为知识就在大模型里面。</p>
+<p>一个已有或者说已存在的应用，接入大模型的时候，从一开始可能就是对话框，解析大模型返回的数据，然后是稍微复杂一点的需求，可能要调用已有工具，来为对话提供上下文等等。你会发现，为一个已有或者说已存在的应用接入大模型，就是将这个应用 Agent 化。Agent 已经很成熟了，当应用需要大模型的能力时，却要重复一次 Agent 的历程？</p>
+<p>现有的 Agent 并不是以一个基础设施的方向来建设的，现有的 Agent 是作为一种新的应用来开发的，它们难以成为其他应用的一部分。比如说，<code>DeepSeek Harness</code> 和 <code>Pi Agent</code> 很优秀，但是它们用 <code>Typescript</code> 实现的，我没有办法便捷将它们作为一个库用在其他非 <code>Typescript</code> 应用中。使用 <code>Typescript</code> 开发一种基础组件，这是一种不负责任的做法。如果说开发团队受限于只熟悉 <code>Typescript</code> 这一种开发语言，而不敢采用更加合理的方案。在当下，这是一种怯弱的选择，这是一种和大模型叙事相悖的行径。因为构建 这些 Agent 的开发者不相信大模型可以产出更加合理的非 <code>Typescript</code> 代码，从而选择了 <code>Typescript</code>。也许，不应该如此偏激，换个思路来看，这里就是工程规律在制约大模型。代码变得廉价，但是工程却依旧昂贵！规模永远是工程的敌人！</p>
+<p>如果说 Rust 重写过于招摇，那不妨看一下用 Zig 实现的 <code>libghostty-vt</code> 如何成为各种终端应用的核心。用不用 Rust 不是核心，核心在于你是不是以基础组件的理念来构建 Agent。</p>
+<h3>设想</h3>
 <p>我想让 Agent 可以适应各供环境，我也想让 Agent 成为一种基础设施，我更想让 Agent 成为一种可靠的工程。那么需要怎么设计 Agent 呢？首先，Agent 必须运行在一个不受限定的环境中，可能运行在服务器中，可能运行在笔记本中，甚至可能运行在一个已有的进程中。其次，Agent 必须提供一个可控的环境用于运行解决问题的代码，大模型不应该依赖已有的工具和插件来解决问题，甚至于大模型根据要解决的问题创建对应的工具和插件。其三，Agent 必须提供足够的接口，可以在运行时调整其自身的能力，可以恢复默认能力。</p>
 <p>我期望能有一种 FFI 友好的编程语言实现、立足于沙箱和虚拟文件系统的 Agent。由 FFI 友好的编程语言所构建，那么它可以作为方便集成到已有的应用中，而不再受限语言和 VM。立足于沙箱，可以将大模型生成代码限制在可控的环境中运行，从而不影响到宿主本身的稳健。立足于虚拟文件系统，Agent 操作的负载，不应该存放在特定的文件系统中，可以是本地的存储，可以是远程的存储，可以是常规的文件系统，也可以是 Git like 的文件系统。</p>
 ]]></content:encoded>
