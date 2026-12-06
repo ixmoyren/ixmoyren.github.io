@@ -5,7 +5,7 @@
         <title>清溪奔快</title>
         <link>https://ixmoyren.github.io/</link>
         <description>这里是我写字和记录的小天地，人生逆旅，偶有无常，行者在途！</description>
-        <lastBuildDate>Sun, 06 Dec 2026 08:46:10 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 06 Dec 2026 10:07:12 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Astro-Theme-Retypeset with Feed for Node.js</generator>
         <language>zh</language>
@@ -36,7 +36,7 @@
 <p>如果说 Rust 重写过于招摇，那不妨看一下用 Zig 实现的 <code>libghostty-vt</code> 如何成为各种终端应用的核心。用不用 Rust 不是核心，核心在于你是不是以基础组件的理念来构建 Agent。</p>
 <h3>设想</h3>
 <p>我想让 Agent 可以适应各供环境，我也想让 Agent 成为一种基础设施，我更想让 Agent 成为一种可靠的工程。那么需要怎么设计 Agent 呢？首先，Agent 必须运行在一个不受限定的环境中，可能运行在服务器中，可能运行在笔记本中，甚至可能运行在一个已有的进程中。其次，Agent 必须提供一个可控的环境用于运行解决问题的代码，大模型不应该依赖已有的工具和插件来解决问题，甚至于大模型根据要解决的问题创建对应的工具和插件。其三，Agent 必须提供足够的接口，可以在运行时调整其自身的能力，可以恢复默认能力。</p>
-<p>我期望能有一种 FFI 友好的编程语言实现、立足于沙箱和虚拟文件系统的 Agent。由 FFI 友好的编程语言所构建，那么它可以作为方便集成到已有的应用中，而不再受限语言和 VM。立足于沙箱，可以将大模型生成代码限制在可控的环境中运行，从而不影响到宿主本身的稳健。立足于虚拟文件系统，Agent 操作的负载，不应该存放在特定的文件系统中，可以是本地的存储，可以是远程的存储，可以是常规的文件系统，也可以是 Git like 的文件系统。</p>
+<p>我期望能有一种 FFI 友好的编程语言实现、立足于沙箱和虚拟文件系统可拓展的 Agent。Agent 可以是应用，可以作为一个库，由 FFI 友好的编程语言所构建，可以作为方便集成到已有的应用中，而不再受限于语言和 VM。立足于沙箱，可以将大模型生成代码限制在可控的环境中运行，从而不影响到宿主本身的稳健。沙箱不应该限定类型，运行时、容器、虚拟机、特定机器都可以成为沙箱。立足于虚拟文件系统，Agent 操作的负载，不应该存放在特定的文件系统中，可以是本地的存储，可以是远程的存储，可以是常规的文件系统，也可以是 Git like 的文件系统。</p>
 ]]></content:encoded>
             <author>ixmoyren</author>
         </item>
